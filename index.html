@@ -3,333 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="VanStore — online shop serba ada di Kalibaru, Banyuwangi. Baju, celana, perlengkapan olahraga, sekolah, mengaji, mainan anak, PlayStation, pulsa & paket data. Pesan via WhatsApp, siap kirim maksimal 30 menit.">
 <link rel="icon" href="data:,">
 <title>VanStore — Semua Ada, Kirim Maksimal 30 Menit | Kalibaru, Banyuwangi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070B18; --fg:#F8FAFC; --muted:#CBD5E1; --faint:#A8B6CC;
-  --gold:#F59E0B; --gold2:#FBBF24; --gold3:#FDE68A; --violet:#8B5CF6; --cyan:#22D3EE; --green:#4ADE80; --pink:#F472B6;
-  --glass-border:rgba(255,255,255,.16); --shadow:0 24px 60px rgba(0,0,0,.48);
+  --cream:#FFFBF2; --cream2:#FFF3E0; --ink:#292524; --muted:#57534E; --faint:#78716C;
+  --orange:#F97316; --orange-deep:#C2410C; --orange-soft:#FFEDD5;
+  --green:#15803D; --green-deep:#14532D; --green-soft:#DCFCE7;
+  --yellow:#FACC15; --white:#fff;
+  --shadow:0 10px 28px rgba(194,65,12,.13),0 2px 8px rgba(41,37,36,.06);
+  --shadow-lg:0 22px 44px rgba(194,65,12,.18),0 4px 14px rgba(41,37,36,.08);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:900px){body{padding-bottom:0}}
-::selection{background:var(--gold);color:#0B1120}
+::selection{background:var(--yellow);color:var(--ink)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px;position:relative}
-@media(min-width:768px){.wrap{padding:0 36px}}
+:focus-visible{outline:3px solid var(--green-deep);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+h1,h2,h3,.display{font-family:"Baloo 2","Plus Jakarta Sans",sans-serif}
 
-/* background */
-.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
- radial-gradient(1100px 620px at 88% -10%,rgba(139,92,246,.36),transparent 62%),
- radial-gradient(950px 620px at -12% 6%,rgba(245,158,11,.32),transparent 60%),
- radial-gradient(900px 700px at 55% 112%,rgba(34,211,238,.18),transparent 62%),
- linear-gradient(180deg,#0D1528 0%,#070B18 46%,#050814 100%)}
-.bg::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 92% 60% at 50% 0%,#000 28%,transparent 78%);mask-image:radial-gradient(ellipse 92% 60% at 50% 0%,#000 28%,transparent 78%)}
-.orb{position:absolute;border-radius:50%;filter:blur(72px);opacity:.75;will-change:transform}
-.orb-a{width:540px;height:540px;left:-180px;top:-200px;background:radial-gradient(circle at 35% 35%,rgba(251,191,36,.85),rgba(245,158,11,.12) 68%);animation:drift 16s ease-in-out infinite alternate}
-.orb-b{width:640px;height:640px;right:-240px;top:4%;background:radial-gradient(circle at 40% 40%,rgba(167,139,250,.82),rgba(139,92,246,.10) 68%);animation:drift 20s ease-in-out infinite alternate-reverse}
-.orb-c{width:460px;height:460px;left:36%;top:62%;background:radial-gradient(circle at 40% 40%,rgba(34,211,238,.42),rgba(37,99,235,.06) 68%);animation:drift 24s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(56px,42px,0) scale(1.08)}}
-.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet),var(--cyan))}
+/* promo */
+.promo{background:var(--green-deep);color:#fff;text-align:center;padding:9px 16px;font-size:14px;font-weight:700}
+.promo b{color:var(--yellow)}
 
-.glass{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.05) 46%,rgba(255,255,255,.08));border:1px solid var(--glass-border);-webkit-backdrop-filter:blur(15px) saturate(150%);backdrop-filter:blur(15px) saturate(150%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18)}
-
-/* promo + header */
-.promo{position:relative;z-index:55;text-align:center;padding:10px 16px;font-size:14px;font-weight:700;letter-spacing:.01em;color:#0B1120;background:linear-gradient(92deg,var(--gold3),var(--gold2) 38%,#FB923C 72%,var(--pink))}
-.promo span{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-header{position:sticky;top:12px;z-index:50;margin-top:12px}
-.header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;padding:9px 10px 9px 16px;border-radius:20px}
-.logo{font-size:23px;font-weight:800;letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;gap:11px;min-height:48px}
-.logo .mark{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;color:#0B1120;background:linear-gradient(140deg,var(--gold3),var(--gold) 58%,#D97706);box-shadow:0 8px 22px rgba(245,158,11,.45),inset 0 1px 0 rgba(255,255,255,.65)}
-.logo em{font-style:normal;background:linear-gradient(92deg,var(--gold3),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.header-nav{display:none;gap:4px}
-@media(min-width:1024px){.header-nav{display:flex}}
-.header-nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:10px 13px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;transition:color .25s,background .25s}
-.header-nav a:hover{color:#fff;background:rgba(255,255,255,.09)}
-
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:13px 26px;border-radius:16px;font-weight:700;font-size:16.5px;text-decoration:none;line-height:1.25;text-align:center;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .3s,background .3s}
+/* header marketplace */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(92deg,#EA580C,#F97316 55%,#FB923C);box-shadow:0 6px 22px rgba(194,65,12,.28)}
+.header-in{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:"Baloo 2",sans-serif;font-size:27px;font-weight:800;letter-spacing:-.01em;line-height:1;min-height:48px}
+.logo .mark{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--orange-deep);display:grid;place-items:center;transform:rotate(-5deg);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.logo em{font-style:normal;color:#FEF08A}
+.search{flex:1 1 300px;display:flex;background:#fff;border-radius:999px;padding:5px;box-shadow:0 6px 16px rgba(0,0,0,.16);min-width:0}
+.search input{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:15.5px;padding:9px 8px 9px 16px;color:var(--ink);background:transparent}
+.search input::placeholder{color:var(--faint)}
+.search button{flex:none;border:0;cursor:pointer;background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:15px;border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;gap:7px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s}
+.search button:hover{background:var(--green-deep);transform:scale(1.04)}
+.header-nav{display:none;gap:2px}
+@media(min-width:1080px){.header-nav{display:flex}}
+.header-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.header-nav a:hover{background:rgba(255,255,255,.22)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:13px 26px;border-radius:999px;font-weight:800;font-size:16.5px;text-decoration:none;line-height:1.25;text-align:center;border:0;cursor:pointer;font-family:inherit;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s}
 .btn svg{flex:none}
-.btn-primary{color:#0B1120;background:linear-gradient(135deg,var(--gold3) 0%,var(--gold2) 34%,var(--gold) 72%,#D97706 100%);box-shadow:0 14px 34px rgba(245,158,11,.38),inset 0 1px 0 rgba(255,255,255,.7)}
-.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);transform:translateX(-120%);transition:transform .65s ease}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(245,158,11,.5),inset 0 1px 0 rgba(255,255,255,.7)}
-.btn-primary:hover::after{transform:translateX(120%)}
-.btn-wa{color:#052E16;background:linear-gradient(135deg,#BBF7D0,#4ADE80 55%,#22C55E);box-shadow:0 14px 34px rgba(74,222,128,.32),inset 0 1px 0 rgba(255,255,255,.7)}
-.btn-wa:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(74,222,128,.45),inset 0 1px 0 rgba(255,255,255,.7)}
-.btn-ghost{color:#fff;background:rgba(255,255,255,.07);border-color:var(--glass-border);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(251,191,36,.65);background:rgba(255,255,255,.12)}
-.btn-header{min-height:48px;padding:11px 20px;border-radius:14px;font-size:15.5px}
-@media(max-width:480px){.btn-header{padding:11px 14px}.logo{font-size:20px}}
-
-/* reveal */
-.reveal.in{animation:fadeUp .6s cubic-bezier(.22,1,.36,1) both}
-.reveal.in.d1{animation-delay:.07s}.reveal.in.d2{animation-delay:.14s}.reveal.in.d3{animation-delay:.21s}.reveal.in.d4{animation-delay:.28s}.reveal.in.d5{animation-delay:.35s}.reveal.in.d6{animation-delay:.42s}
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 12px 26px rgba(21,128,61,.35)}
+.btn-wa:hover{background:var(--green-deep);transform:translateY(-3px) scale(1.02)}
+.btn-orange{background:var(--orange-deep);color:#fff;box-shadow:0 12px 26px rgba(194,65,12,.35)}
+.btn-orange:hover{transform:translateY(-3px) scale(1.02)}
+.btn-white{background:#fff;color:var(--orange-deep);box-shadow:var(--shadow)}
+.btn-white:hover{transform:translateY(-3px) scale(1.02)}
+.btn-header{min-height:48px;padding:11px 20px;font-size:15.5px;background:#fff;color:var(--green-deep);box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.btn-header:hover{transform:translateY(-2px) rotate(-1deg)}
+@media(max-width:640px){.search{order:3;flex-basis:100%}.btn-header{margin-left:auto;padding:11px 15px}.logo{font-size:24px}}
 
 /* hero */
-.hero{padding:58px 0 84px}
-@media(min-width:1024px){.hero{padding:88px 0 104px}}
-.hero-grid{display:grid;gap:64px;align-items:center}
-@media(min-width:1024px){.hero-grid{grid-template-columns:1.08fr .92fr;gap:52px}}
-.hero-pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 24px;padding:8px 16px 8px 13px;border-radius:999px;font-size:14px;font-weight:700;color:var(--gold3)}
-.hero-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 0 rgba(74,222,128,.55);animation:pulse 2.2s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-h1{margin:0 0 22px;font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance;font-size:clamp(46px,8.6vw,82px)}
-h1 .gold{background:linear-gradient(94deg,var(--gold3) 0%,var(--gold2) 42%,var(--gold) 78%,#FB923C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(245,158,11,.32))}
-h1 .mint{color:var(--green)}
-.hero p.lead{margin:0 0 34px;color:var(--muted);font-size:clamp(17.5px,2.2vw,20px);line-height:1.65;max-width:34em}
-.hero p.lead strong{color:#fff}
+.hero{position:relative;padding:52px 0 74px;overflow:hidden;background:
+ radial-gradient(circle at 88% 8%,rgba(250,204,21,.35),transparent 34%),
+ radial-gradient(circle at 4% 88%,rgba(34,197,94,.20),transparent 36%),
+ linear-gradient(180deg,#FFF3E0,var(--cream))}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(249,115,22,.28) 2.2px,transparent 2.3px),radial-gradient(rgba(21,128,61,.22) 2px,transparent 2.1px);background-size:46px 46px,64px 64px;background-position:0 0,22px 30px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000,transparent 82%);mask-image:linear-gradient(180deg,#000,transparent 82%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:center}
+.hero-grid>*{min-width:0}
+@media(min-width:1024px){.hero{padding:76px 0 96px}.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}}
+.sticker{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 8px 18px rgba(202,138,4,.35);border:2px dashed rgba(41,37,36,.35)}
+.sticker .dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}}
+h1{margin:22px 0 18px;font-size:clamp(38px,8vw,76px);line-height:1.04;font-weight:800;letter-spacing:-.01em;text-wrap:balance;color:var(--green-deep)}
+h1 .hl{color:var(--orange-deep);position:relative}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:.32em;background:rgba(250,204,21,.65);border-radius:999px;z-index:-1}
+.hero .lead{margin:0 0 30px;color:var(--muted);font-size:clamp(17.5px,2.2vw,20px);max-width:34em}
+.hero .lead strong{color:var(--ink)}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
-@media(max-width:560px){.cta-row .btn{flex:1 1 100%}}
-.hero-note{margin:20px 0 0;color:var(--faint);font-size:15.5px}
-.hero-note a{color:var(--gold2);font-weight:700;text-decoration:none;padding:8px 2px;display:inline-block}
+@media(max-width:560px){.cta-row .btn{flex:1 1 100%}.hero{padding:34px 0 60px}h1{margin:16px 0 12px}.hero .lead{font-size:16.5px;margin-bottom:22px}}
+.hero-note{margin:18px 0 0;color:var(--muted);font-size:15.5px}
+.hero-note a{color:var(--orange-deep);font-weight:800;text-decoration:none;padding:8px 2px;display:inline-block}
 .hero-note a:hover{text-decoration:underline;text-underline-offset:4px}
-.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;padding:0;list-style:none}
-.hero-chips li{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted)}
-.hero-chips svg{color:var(--gold2);flex:none}
-.hero-chips b{color:#fff}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.hero-chips li{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--orange-soft);padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--muted);box-shadow:var(--shadow)}
+.hero-chips svg{color:var(--green)}
+.hero-chips b{color:var(--ink)}
 
-/* hero visual: shop bag panel + floating product cards */
-.shop-zone{position:relative;padding:26px 6px 44px;perspective:1100px}
-.shop-zone::before{content:"";position:absolute;width:82%;height:80%;left:9%;top:8%;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.42),rgba(139,92,246,.24) 55%,transparent 72%);filter:blur(46px)}
-.bag-panel{position:relative;z-index:1;border-radius:30px;padding:28px 26px 24px;transform:rotate(-1.6deg);transition:transform .45s cubic-bezier(.22,1,.36,1);background:linear-gradient(155deg,rgba(255,255,255,.17),rgba(255,255,255,.06) 48%,rgba(255,255,255,.10))}
-.bag-panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%)}
-.bag-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:18px;border-bottom:1.5px dashed rgba(255,255,255,.3);margin-bottom:8px}
-.bag-title{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.bag-title em{font-style:normal;color:var(--gold2)}
-.bag-sub{font-size:13px;color:var(--muted);margin-top:2px}
-.bag-live{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#052E16;background:linear-gradient(135deg,#BBF7D0,#4ADE80);padding:7px 12px;border-radius:999px;white-space:nowrap}
-.bag-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+/* hero visual */
+.shop-zone{position:relative;padding:30px 4px 40px}
+.shop-zone::before{content:"";position:absolute;width:78%;height:78%;left:11%;top:8%;background:radial-gradient(circle,rgba(249,115,22,.35),rgba(250,204,21,.18) 55%,transparent 72%);border-radius:50%}
+.bag-panel{position:relative;background:#fff;border-radius:28px;padding:26px 24px 22px;box-shadow:var(--shadow-lg);transform:rotate(1.4deg);border:3px solid #fff}
+.bag-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:2.5px dashed var(--orange-soft);margin-bottom:6px}
+.bag-title{font-family:"Baloo 2",sans-serif;font-size:23px;font-weight:800;color:var(--green-deep)}
+.bag-title em{font-style:normal;color:var(--orange-deep)}
+.bag-sub{font-size:13px;color:var(--faint)}
+.bag-live{background:var(--green-soft);color:var(--green-deep);font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:999px;white-space:nowrap;transform:rotate(2deg)}
+.bag-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1.5px solid #FFF3E0}
 .bag-row:last-of-type{border-bottom:none}
-.bag-ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;color:#0B1120;background:linear-gradient(140deg,var(--gold3),var(--gold))}
-.bag-ic.v{background:linear-gradient(140deg,#DDD6FE,#A78BFA 48%,var(--violet));color:#fff}
-.bag-ic.c{background:linear-gradient(140deg,#A5F3FC,#22D3EE 55%,#0891B2)}
-.bag-ic.p{background:linear-gradient(140deg,#FBCFE8,#F472B6 55%,#DB2777);color:#fff}
-.bag-name{font-weight:700;font-size:16px;line-height:1.35}
-.bag-cat{font-size:13px;color:var(--faint)}
-.bag-price{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14.5px;color:var(--gold3);white-space:nowrap;text-align:right}
-.bag-price small{display:block;font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
-.bag-foot{margin-top:16px;display:flex;align-items:center;gap:12px;padding:15px 17px;border-radius:18px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.45);font-weight:700;font-size:15.5px}
-.bag-foot svg{color:var(--green);flex:none}
-.bag-foot span small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
-.float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:16px;font-size:14px;font-weight:700;white-space:nowrap}
-.float-card small{display:block;font-size:11.5px;font-weight:600;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
-.float-card .fc-ic{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;color:#0B1120;background:linear-gradient(140deg,var(--gold3),var(--gold))}
-.fc-delivery{right:2px;top:-8px;animation:floaty 7.5s ease-in-out infinite}
-.fc-delivery .fc-ic{background:linear-gradient(140deg,#BBF7D0,#4ADE80)}
-.fc-cod{left:2px;bottom:2px;animation:floaty 8.5s ease-in-out infinite;animation-delay:1.1s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-@media(max-width:560px){.fc-delivery{right:0}.fc-cod{left:0}.float-card{padding:9px 13px;font-size:13px}.bag-price{font-size:13.5px}}
+.bag-ic{width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center}
+.bag-name{font-weight:800;font-size:16px;line-height:1.35}
+.bag-cat{font-size:13px;color:var(--faint);font-weight:600}
+.bag-price{margin-left:auto;text-align:right;font-weight:800;color:var(--orange-deep);font-size:16px;white-space:nowrap}
+.bag-price small{display:block;font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.bag-foot{margin-top:14px;display:flex;align-items:center;gap:12px;background:var(--green-soft);border-radius:18px;padding:14px 16px;font-weight:800;color:var(--green-deep);font-size:15.5px}
+.bag-foot small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+.float-badge{position:absolute;z-index:2;font-family:"Baloo 2",sans-serif;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:var(--shadow-lg);white-space:nowrap;border:2.5px solid #fff}
+.fb-time{right:6px;top:0;background:var(--orange-deep);color:#fff;font-size:17px;animation:wiggle 3.4s ease-in-out infinite}
+.fb-cod{left:0;bottom:4px;background:var(--yellow);color:var(--ink);font-size:15.5px;animation:wiggle 4s ease-in-out infinite reverse}
+@media(max-width:560px){.bag-price{font-size:14.5px}.fb-time{font-size:15px}}
 
 /* marquee */
-.marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.marquee{overflow:hidden;background:var(--orange-deep);color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-set{display:flex;align-items:center;padding:17px 0}
-.marquee-set span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;white-space:nowrap;font-size:16px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.marquee-set span::after{content:"";width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--gold2),var(--gold));flex:none}
+.marquee-set{display:flex;align-items:center;padding:14px 0}
+.marquee-set span{display:inline-flex;align-items:center;gap:24px;padding-right:24px;white-space:nowrap;font-family:"Baloo 2",sans-serif;font-size:17px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.marquee-set span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-/* trust strip */
-.proof{padding:54px 0 4px}
-.proof-grid{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden}
+/* proof */
+.proof{padding:48px 0 0}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(min-width:1024px){.proof-grid{grid-template-columns:repeat(4,1fr)}}
-.proof-item{padding:30px 26px;position:relative}
-.proof-item::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px 160px at 18% 0%,rgba(245,158,11,.16),transparent 70%)}
-.proof-item+.proof-item{border-left:1px solid rgba(255,255,255,.09)}
-@media(max-width:1023px){.proof-item:nth-child(3){border-left:none}.proof-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.09)}}
-@media(max-width:480px){.proof-item{padding:24px 18px}}
-.proof-item .p-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--gold2);background:rgba(245,158,11,.13);border:1px solid rgba(251,191,36,.32);margin-bottom:16px;position:relative}
-.proof-item .p-big{font-weight:800;font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.02em;position:relative}
-.proof-item .p-big .unit{color:var(--gold2)}
-.proof-item .p-small{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:5px;position:relative}
+.proof-item{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);border:2px solid #FFF3E0;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.proof-item:hover{transform:translateY(-6px) rotate(-.6deg)}
+.proof-item .p-ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.proof-item .p-big{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(21px,3vw,27px);line-height:1.15;color:var(--green-deep)}
+.proof-item .p-big .unit{color:var(--orange-deep)}
+.proof-item .p-small{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:4px}
+@media(max-width:480px){.proof-item{padding:20px 16px}}
 
 /* sections */
-section{padding:84px 0}
-section[id]{scroll-margin-top:104px}
-@media(min-width:1024px){section{padding:108px 0}}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
-.eyebrow::before{content:"";width:38px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent)}
-h2{margin:0 0 16px;font-size:clamp(34px,5.4vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-h2 .gold{background:linear-gradient(94deg,var(--gold3),var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.section-lead{margin:0 0 48px;color:var(--muted);font-size:18px;max-width:40em}
+section{padding:76px 0}
+section[id]{scroll-margin-top:110px}
+@media(min-width:1024px){section{padding:96px 0}}
+.eyebrow{display:inline-block;margin:0 0 16px;background:var(--orange-soft);color:var(--orange-deep);font-weight:800;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border-radius:999px;transform:rotate(-1.2deg)}
+h2{margin:0 0 14px;font-size:clamp(34px,5.4vw,52px);line-height:1.08;font-weight:800;color:var(--green-deep);text-wrap:balance}
+h2 .hl{color:var(--orange-deep)}
+.section-lead{margin:0 0 42px;color:var(--muted);font-size:18px;max-width:40em}
 
-/* category bento */
+/* categories */
 .cats{display:grid;gap:18px;grid-template-columns:1fr}
-@media(min-width:700px){.cats{grid-template-columns:1fr 1fr}.cat.featured,.cat.wide{grid-column:span 2}}
+@media(min-width:700px){.cats{grid-template-columns:1fr 1fr}.cat.wide{grid-column:span 2}}
 @media(min-width:1024px){.cats{grid-template-columns:repeat(3,1fr)}.cat.featured{grid-column:span 2}.cat.wide{grid-column:span 3}}
-.card{position:relative;overflow:hidden;border-radius:26px;padding:32px 30px 18px;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
-.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(251,191,36,.17),transparent 62%)}
-.card:hover{transform:translateY(-7px);border-color:rgba(251,191,36,.6);box-shadow:0 32px 64px rgba(0,0,0,.5),0 0 0 1px rgba(251,191,36,.25),0 18px 44px rgba(245,158,11,.16),inset 0 1px 0 rgba(255,255,255,.22)}
-.card:hover::before{opacity:1}
-.card .num-ghost{position:absolute;top:4px;right:20px;font-size:88px;font-weight:800;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.13);pointer-events:none;user-select:none}
-.card .icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#0B1120;margin-bottom:22px;position:relative;background:linear-gradient(140deg,var(--gold3),var(--gold2) 45%,var(--gold));box-shadow:0 14px 30px rgba(245,158,11,.38),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.card:hover .icon{transform:translateY(-3px) rotate(-4deg) scale(1.05)}
-.card.violet .icon{background:linear-gradient(140deg,#DDD6FE,#A78BFA 48%,var(--violet));color:#fff;box-shadow:0 14px 30px rgba(139,92,246,.42),inset 0 1px 0 rgba(255,255,255,.7)}
-.card.cyan .icon{background:linear-gradient(140deg,#A5F3FC,#22D3EE 55%,#0891B2);box-shadow:0 14px 30px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.7)}
-.card.pink .icon{background:linear-gradient(140deg,#FBCFE8,#F472B6 55%,#DB2777);color:#fff;box-shadow:0 14px 30px rgba(244,114,182,.38),inset 0 1px 0 rgba(255,255,255,.7)}
-.card.green .icon{background:linear-gradient(140deg,#BBF7D0,#4ADE80 55%,#16A34A);box-shadow:0 14px 30px rgba(74,222,128,.35),inset 0 1px 0 rgba(255,255,255,.7)}
-.card h3{margin:0 0 10px;font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.3;position:relative}
-.card.featured h3{font-size:clamp(27px,3.4vw,36px)}
-.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.65;flex:1;position:relative;max-width:38em}
-.card.featured p{font-size:17.5px}
-.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative}
-.tag{font-size:13px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}
-.card a.card-link{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:14px;position:relative;color:var(--gold2);font-weight:700;font-size:15.5px;text-decoration:none;align-self:flex-start}
-.card a.card-link svg{transition:transform .3s}
-.card a.card-link:hover{text-decoration:underline;text-underline-offset:5px}
-.card a.card-link:hover svg{transform:translateX(4px)}
-.card.wide .wide-in{display:grid;gap:8px}
-@media(min-width:1024px){.card.wide .wide-in{grid-template-columns:auto 1fr auto;align-items:center;gap:34px}.card.wide .icon{margin-bottom:0}.card.wide a.card-link{margin-top:0}}
-.featured-art{position:absolute;right:-30px;bottom:-46px;width:260px;height:260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(245,158,11,.34),rgba(139,92,246,.16) 58%,transparent 72%);filter:blur(8px)}
+.cat{position:relative;border-radius:26px;padding:30px 28px 20px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;overflow:hidden}
+.cat:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:var(--shadow-lg)}
+.cat .icon{width:62px;height:62px;border-radius:20px;background:#fff;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 8px 18px rgba(41,37,36,.12);transform:rotate(-4deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.cat:hover .icon{transform:rotate(5deg) scale(1.08)}
+.cat h3{margin:0 0 8px;font-size:23px;font-weight:800;line-height:1.25;color:var(--ink)}
+.cat.featured h3{font-size:clamp(27px,3.4vw,34px)}
+.cat p{margin:0;color:var(--muted);font-size:16px;flex:1;max-width:38em}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:13px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.75);padding:6px 12px;border-radius:999px}
+.cat a.card-link{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:12px;color:var(--orange-deep);font-weight:800;font-size:15.5px;text-decoration:none;align-self:flex-start}
+.cat a.card-link svg{transition:transform .3s}
+.cat a.card-link:hover{text-decoration:underline;text-underline-offset:5px}
+.cat a.card-link:hover svg{transform:translateX(4px)}
+.cat .cat-badge{position:absolute;top:18px;right:18px;background:#fff;color:var(--orange-deep);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px;transform:rotate(3deg);box-shadow:var(--shadow)}
+.t-pink{background:#FFE4E6}.t-pink .icon{color:#BE123C}
+.t-sky{background:#E0F2FE}.t-sky .icon{color:#0369A1}
+.t-amber{background:#FEF3C7}.t-amber .icon{color:#B45309}
+.t-emerald{background:#D1FAE5}.t-emerald .icon{color:#047857}
+.t-violet{background:#EDE9FE}.t-violet .icon{color:#6D28D9}
+.t-indigo{background:#E0E7FF}.t-indigo .icon{color:#4338CA}
+.t-cyan{background:#CFFAFE}.t-cyan .icon{color:#0E7490}
+.cat.wide .wide-in{display:grid;gap:8px}
+@media(min-width:1024px){.cat.wide .wide-in{grid-template-columns:auto 1fr auto;align-items:center;gap:32px}.cat.wide .icon{margin-bottom:0}.cat.wide a.card-link{margin-top:0}}
 
-/* brand logo chips (real logos on white so brand colors read on dark glass) */
-.logo-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px;position:relative}
+/* logo chips */
+.logo-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
 @media(min-width:620px){.logo-row{grid-template-columns:repeat(4,1fr)}}
-.logo-chip{display:flex;align-items:center;justify-content:center;height:58px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(15,23,42,.06)}
+.logo-chip{display:flex;align-items:center;justify-content:center;height:58px;padding:10px 14px;border-radius:16px;background:#fff;border:2px solid #F5EFE6;box-shadow:0 6px 16px rgba(41,37,36,.07);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.logo-chip:hover{transform:translateY(-3px) rotate(-1deg)}
 .logo-chip img{max-width:100%;max-height:38px;width:auto;height:auto;object-fit:contain;display:block}
-.pay-strip{margin-top:18px;border-radius:28px;padding:clamp(28px,4.5vw,44px);position:relative;overflow:hidden}
-.pay-strip::before{content:"";position:absolute;width:460px;height:460px;right:-170px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.3),transparent 66%);filter:blur(28px);pointer-events:none}
+.pay-strip{margin-top:20px;background:#fff;border-radius:28px;padding:clamp(28px,4.5vw,44px);box-shadow:var(--shadow);border:2px solid #FFF3E0;position:relative;overflow:hidden}
+.pay-strip::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(249,115,22,.16) 2px,transparent 2.1px);background-size:34px 34px;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%);pointer-events:none}
 .pay-grid{display:grid;gap:38px;position:relative}
 @media(min-width:1024px){.pay-grid{grid-template-columns:1fr 1.15fr;gap:52px}}
-.pay-block h3{margin:0 0 8px;font-size:23px;font-weight:800;letter-spacing:-.015em}
-.pay-block p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
-.pay-block .pay-label{margin:22px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.pay-block h3{margin:0 0 8px;font-size:24px;font-weight:800;color:var(--green-deep)}
+.pay-block p{margin:0;color:var(--muted);font-size:15.5px}
+.pay-label{margin:22px 0 0!important;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep)}
 .pay-logos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 .pay-logos .logo-chip{height:64px}
 .pay-logos .logo-chip img{max-height:42px}
 @media(min-width:620px){.pay-logos.banks{grid-template-columns:repeat(3,1fr)}}
-.pay-note{margin:26px 0 0;color:var(--faint);font-size:14.5px;position:relative}
-.pay-note a{color:var(--gold2);font-weight:700;text-decoration:none;padding:8px 2px;display:inline-block}
+.pay-note{margin:24px 0 0!important;color:var(--muted);font-size:14.5px}
+.pay-note a{color:var(--orange-deep);font-weight:800;text-decoration:none;padding:8px 2px;display:inline-block}
 .pay-note a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* products */
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
-.filter-btn{min-height:46px;padding:10px 19px;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.06);color:var(--muted);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s}
-.filter-btn:hover{color:#fff;border-color:rgba(251,191,36,.6)}
-.filter-btn[aria-pressed="true"]{color:#0B1120;background:linear-gradient(135deg,var(--gold3),var(--gold));border-color:transparent;box-shadow:0 10px 26px rgba(245,158,11,.35)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.filter-btn{min-height:46px;padding:10px 19px;border-radius:999px;border:2px solid var(--orange-soft);background:#fff;color:var(--muted);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.filter-btn:hover{color:var(--orange-deep);border-color:var(--orange);transform:translateY(-2px)}
+.filter-btn[aria-pressed="true"]{color:#fff;background:var(--orange-deep);border-color:var(--orange-deep);box-shadow:0 10px 22px rgba(194,65,12,.32);transform:rotate(-1deg)}
 .products{display:grid;gap:18px;grid-template-columns:1fr}
-@media(min-width:620px){.products{grid-template-columns:1fr 1fr}}
+@media(min-width:560px){.products{grid-template-columns:1fr 1fr}}
 @media(min-width:1024px){.products{grid-template-columns:repeat(3,1fr)}}
-.product{border-radius:24px;padding:26px 24px 22px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
-.product:hover{transform:translateY(-6px);border-color:rgba(251,191,36,.55);box-shadow:0 30px 58px rgba(0,0,0,.5),0 16px 40px rgba(245,158,11,.14),inset 0 1px 0 rgba(255,255,255,.22)}
+.product{background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:2px solid #FFF3E0;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.product:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:var(--shadow-lg)}
 .product[hidden]{display:none}
-.product .p-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
-.product .p-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#0B1120;background:linear-gradient(140deg,var(--gold3),var(--gold2) 45%,var(--gold));box-shadow:0 12px 26px rgba(245,158,11,.35),inset 0 1px 0 rgba(255,255,255,.7)}
-.product.violet .p-ic{background:linear-gradient(140deg,#DDD6FE,#A78BFA 48%,var(--violet));color:#fff;box-shadow:0 12px 26px rgba(139,92,246,.4),inset 0 1px 0 rgba(255,255,255,.7)}
-.product.cyan .p-ic{background:linear-gradient(140deg,#A5F3FC,#22D3EE 55%,#0891B2);box-shadow:0 12px 26px rgba(34,211,238,.32),inset 0 1px 0 rgba(255,255,255,.7)}
-.product.pink .p-ic{background:linear-gradient(140deg,#FBCFE8,#F472B6 55%,#DB2777);color:#fff;box-shadow:0 12px 26px rgba(244,114,182,.35),inset 0 1px 0 rgba(255,255,255,.7)}
-.product.green .p-ic{background:linear-gradient(140deg,#BBF7D0,#4ADE80 55%,#16A34A);box-shadow:0 12px 26px rgba(74,222,128,.32),inset 0 1px 0 rgba(255,255,255,.7)}
-.product .p-cat{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);padding:7px 12px;border-radius:999px;background:rgba(245,158,11,.12);border:1px solid rgba(251,191,36,.3);white-space:nowrap}
-.product h3{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
-.product p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6;flex:1}
-.product .p-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:18px;border-top:1px dashed rgba(255,255,255,.18)}
-.price small{display:block;font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.05em;text-transform:uppercase}
-.price b{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--gold3)}
-.order-btn{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:11px 19px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;color:#052E16;background:linear-gradient(135deg,#BBF7D0,#4ADE80 55%,#22C55E);box-shadow:0 10px 24px rgba(74,222,128,.3);transition:transform .3s,box-shadow .3s;white-space:nowrap}
-.order-btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(74,222,128,.42)}
-.products-note{margin:28px 0 0;color:var(--faint);font-size:15.5px}
-.products-note a{color:var(--gold2);font-weight:700;text-decoration:none;padding:8px 2px;display:inline-block}
+.p-media{position:relative;height:118px;display:grid;place-items:center}
+.p-media::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.65) 2px,transparent 2.1px);background-size:26px 26px;opacity:.6}
+.p-media .p-ic{position:relative;width:70px;height:70px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 22px rgba(41,37,36,.14);transform:rotate(-4deg)}
+.product:hover .p-media .p-ic{transform:rotate(5deg) scale(1.07);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.p-tag{position:absolute;top:12px;left:12px;z-index:1;background:var(--orange-deep);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;transform:rotate(-3deg)}
+.p-cat{position:absolute;top:12px;right:12px;z-index:1;background:rgba(255,255,255,.9);color:var(--muted);font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.p-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.product h3{margin:0 0 7px;font-size:20px;font-weight:800;line-height:1.3}
+.product p{margin:0;color:var(--muted);font-size:15.5px;flex:1}
+.p-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding-top:16px;border-top:2px dashed var(--orange-soft)}
+.price small{display:block;font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.07em;text-transform:uppercase}
+.price b{font-family:"Baloo 2",sans-serif;font-size:25px;font-weight:800;color:var(--orange-deep);line-height:1.15}
+.order-btn{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:11px 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;color:#fff;background:var(--green);box-shadow:0 10px 22px rgba(21,128,61,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s;white-space:nowrap}
+.order-btn:hover{background:var(--green-deep);transform:translateY(-3px) scale(1.04)}
+.products-note{margin:28px 0 0;color:var(--muted);font-size:15.5px}
+.products-note a{color:var(--orange-deep);font-weight:800;text-decoration:none;padding:8px 2px;display:inline-block}
 .products-note a:hover{text-decoration:underline;text-underline-offset:4px}
-.empty-msg{display:none;border-radius:22px;padding:34px 28px;text-align:center;color:var(--muted);font-size:16.5px}
+.empty-msg{display:none;background:#fff;border:2px dashed var(--orange);border-radius:24px;padding:34px 28px;text-align:center;color:var(--muted);font-size:16.5px}
 .empty-msg.show{display:block}
-.empty-msg a{color:var(--gold2);font-weight:700}
+.empty-msg a{color:var(--orange-deep);font-weight:800}
 
-/* 30 menit banner */
-.fast-panel{position:relative;overflow:hidden;border-radius:34px;padding:clamp(38px,6vw,68px);display:grid;gap:40px;align-items:center}
-@media(min-width:1024px){.fast-panel{grid-template-columns:1.05fr .95fr;gap:68px}}
-.fast-panel::before{content:"";position:absolute;width:560px;height:560px;right:-190px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.34),transparent 66%);filter:blur(30px);pointer-events:none}
-.fast-panel::after{content:"";position:absolute;width:420px;height:420px;left:-170px;bottom:-240px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.38),transparent 66%);filter:blur(30px);pointer-events:none}
-.fast-copy{position:relative;z-index:1}
-.fast-copy p{color:var(--muted);font-size:17.5px;margin:0 0 16px;max-width:36em}
-.fast-copy p strong{color:#fff}
-.fast-amount{position:relative;z-index:1;text-align:center;padding:clamp(30px,4.5vw,48px) 24px;border-radius:28px;background:rgba(7,11,24,.45);border:1px solid rgba(74,222,128,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 54px rgba(0,0,0,.4)}
-.fast-amount .f-label{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.fast-amount .f-value{font-size:clamp(58px,7.6vw,96px);font-weight:800;letter-spacing:-.045em;line-height:1.02;margin:10px 0 6px;background:linear-gradient(96deg,#BBF7D0 0%,#4ADE80 45%,#22C55E 78%,var(--gold2) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(74,222,128,.32))}
+/* wave + fast */
+.wave{display:block;width:100%;height:44px;margin-bottom:-1px}
+.fast{background:var(--green-deep);color:#fff;position:relative;overflow:hidden}
+.fast::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(250,204,21,.35) 2.2px,transparent 2.3px);background-size:44px 44px;opacity:.35;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.fast-grid{position:relative;display:grid;gap:42px;align-items:center}
+@media(min-width:1024px){.fast-grid{grid-template-columns:1.05fr .95fr;gap:64px}}
+.fast .eyebrow{background:rgba(250,204,21,.2);color:#FDE68A}
+.fast h2{color:#fff}
+.fast h2 .hl{color:var(--yellow)}
+.fast p{color:#D1FAE5;font-size:17.5px;margin:0 0 16px;max-width:36em}
+.fast p strong{color:#fff}
+.fast-amount{text-align:center;background:#fff;color:var(--ink);border-radius:30px;padding:clamp(30px,4.5vw,46px) 24px;box-shadow:var(--shadow-lg);transform:rotate(-1.4deg)}
+.fast-amount .f-label{font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fast-amount .f-value{font-family:"Baloo 2",sans-serif;font-size:clamp(60px,8vw,98px);font-weight:800;line-height:1.02;color:var(--orange-deep);margin:8px 0 4px}
 .fast-amount .f-note{font-size:16px;color:var(--muted)}
-.fast-amount .f-note b{color:#fff}
+.fast-amount .f-note b{color:var(--green-deep)}
 
 /* steps */
-.steps{display:grid;gap:18px;grid-template-columns:1fr;margin:0;padding:0;list-style:none;position:relative}
-@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}.steps::before{content:"";position:absolute;left:12%;right:12%;top:66px;height:2px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.55),rgba(74,222,128,.55),transparent)}}
-.step{border-radius:26px;padding:34px 30px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s}
-.step:hover{transform:translateY(-6px);border-color:rgba(251,191,36,.55)}
-.step .num{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;font-size:26px;font-weight:800;color:#0B1120;margin-bottom:22px;background:linear-gradient(140deg,var(--gold3),var(--gold2) 45%,var(--gold));box-shadow:0 16px 36px rgba(245,158,11,.42),0 0 0 8px rgba(245,158,11,.13),inset 0 1px 0 rgba(255,255,255,.7)}
-.step:nth-child(2) .num{background:linear-gradient(140deg,#DDD6FE,#A78BFA 48%,var(--violet));color:#fff;box-shadow:0 16px 36px rgba(139,92,246,.45),0 0 0 8px rgba(139,92,246,.14),inset 0 1px 0 rgba(255,255,255,.7)}
-.step:nth-child(3) .num{background:linear-gradient(140deg,#BBF7D0,#4ADE80 55%,#16A34A);box-shadow:0 16px 36px rgba(74,222,128,.42),0 0 0 8px rgba(74,222,128,.13),inset 0 1px 0 rgba(255,255,255,.7)}
-.step h3{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.01em}
-.step p{margin:0;color:var(--muted);font-size:16px;line-height:1.65}
-
-.cta-banner{margin-top:56px;border-radius:32px;padding:clamp(36px,5.5vw,58px);position:relative;overflow:hidden;display:grid;gap:30px;align-items:center}
+.steps{display:grid;gap:18px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border-radius:26px;padding:32px 28px;box-shadow:var(--shadow);border:2px solid #FFF3E0;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.step:hover{transform:translateY(-7px) rotate(-.6deg)}
+.step .num{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-size:29px;font-weight:800;color:#fff;margin-bottom:20px;box-shadow:var(--shadow)}
+.step:nth-child(1) .num{background:var(--orange-deep);transform:rotate(-5deg)}
+.step:nth-child(2) .num{background:#7C3AED;transform:rotate(4deg)}
+.step:nth-child(3) .num{background:var(--green);transform:rotate(-4deg)}
+.step h3{margin:0 0 9px;font-size:22px;font-weight:800}
+.step p{margin:0;color:var(--muted);font-size:16px}
+.cta-banner{margin-top:52px;background:linear-gradient(94deg,#EA580C,#F97316 60%,#FB923C);border-radius:32px;padding:clamp(36px,5.5vw,56px);display:grid;gap:28px;align-items:center;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.cta-banner::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.4) 2.2px,transparent 2.3px);background-size:40px 40px;opacity:.4;-webkit-mask-image:linear-gradient(90deg,#000,transparent 65%);mask-image:linear-gradient(90deg,#000,transparent 65%)}
 @media(min-width:900px){.cta-banner{grid-template-columns:1fr auto;gap:48px}}
-.cta-banner::before{content:"";position:absolute;width:480px;height:480px;left:-160px;top:-270px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.4),transparent 66%);filter:blur(28px);pointer-events:none}
-.cta-banner h3{margin:0 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.14;letter-spacing:-.025em;position:relative}
-.cta-banner p{margin:0;color:var(--muted);font-size:17px;position:relative}
-.cta-banner .btn{position:relative;min-height:60px;padding:16px 32px;font-size:17px;border-radius:18px}
+.cta-banner h3{margin:0 0 10px;font-size:clamp(29px,4vw,42px);line-height:1.14;position:relative}
+.cta-banner p{margin:0;color:#FFEDD5;font-size:17px;position:relative}
+.cta-banner .btn{position:relative;min-height:60px;padding:16px 32px;font-size:17px;background:var(--green-deep)}
+.cta-banner .btn:hover{background:var(--green)}
 
 /* footer */
-footer{padding:70px 0 52px;border-top:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg,transparent,rgba(255,255,255,.03))}
+footer{background:var(--green-deep);color:#D1FAE5;padding:64px 0 48px}
 .footer-grid{display:grid;gap:36px}
 @media(min-width:820px){.footer-grid{grid-template-columns:1.3fr 1fr auto;align-items:start}}
-footer .f-logo{font-size:24px;font-weight:800;letter-spacing:-.025em;margin-bottom:12px;display:flex;align-items:center;gap:11px}
-footer .f-logo .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#0B1120;background:linear-gradient(140deg,var(--gold3),var(--gold));box-shadow:0 8px 22px rgba(245,158,11,.4)}
-footer .f-logo em{font-style:normal;color:var(--gold2)}
-footer p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7;max-width:36em}
-footer .f-head{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--gold2);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+.f-logo{font-family:"Baloo 2",sans-serif;font-size:27px;font-weight:800;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:11px}
+.f-logo .mark{width:40px;height:40px;border-radius:13px;background:#fff;color:var(--orange-deep);display:grid;place-items:center;transform:rotate(-5deg)}
+.f-logo em{font-style:normal;color:var(--yellow)}
+footer p{margin:0;font-size:15.5px;line-height:1.7;max-width:36em}
+.f-head{font-weight:800;color:var(--yellow);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
 footer a.f-wa{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:48px}
-footer a.f-wa:hover{color:var(--gold2)}
+footer a.f-wa:hover{color:var(--yellow)}
 .footer-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.footer-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.09);color:var(--faint);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+.footer-cats .tag{background:rgba(255,255,255,.14);color:#ECFDF5}
+.footer-bottom{margin-top:44px;padding-top:22px;border-top:1.5px solid rgba(255,255,255,.18);color:#A7F3D0;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 
-/* sticky mobile order bar */
-.mobile-bar{position:fixed;left:14px;right:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:flex;gap:10px;padding:10px;border-radius:20px}
-.mobile-bar .btn{flex:1;min-height:54px;border-radius:15px;font-size:16px;padding:12px 16px}
-.mobile-bar .btn-ghost{flex:0 0 auto}
+/* mobile bar */
+.mobile-bar{position:fixed;left:14px;right:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:flex;gap:10px;background:#fff;padding:10px;border-radius:24px;box-shadow:0 18px 40px rgba(41,37,36,.25);border:2px solid var(--orange-soft)}
+.mobile-bar .btn{flex:1;min-height:54px;font-size:16px;padding:12px 14px}
+.mobile-bar .btn-white{flex:0 0 auto;color:var(--orange-deep)}
 @media(min-width:900px){.mobile-bar{display:none}}
+
+/* reveal */
+.reveal.in{animation:pop .6s cubic-bezier(.34,1.4,.64,1) both}
+.reveal.in.d1{animation-delay:.07s}.reveal.in.d2{animation-delay:.14s}.reveal.in.d3{animation-delay:.21s}.reveal.in.d4{animation-delay:.28s}.reveal.in.d5{animation-delay:.35s}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.bag-panel.reveal.in{animation-name:popTilt}
+@keyframes popTilt{from{opacity:0;transform:translateY(26px) rotate(4deg)}to{opacity:1;transform:rotate(1.4deg)}}
 
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none !important;animation:none !important}
- .bag-panel{transform:none}
 }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="promo"><span>
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-  Siap kirim maksimal 30 menit — area Kalibaru &amp; sekitarnya
-</span></div>
+<div class="promo">Siap kirim <b>maksimal 30 menit</b> — area Kalibaru &amp; sekitarnya, bayar di tempat bisa!</div>
 
 <header>
-  <div class="wrap">
-    <div class="header-in glass">
-      <a class="logo" href="#atas" aria-label="VanStore, kembali ke atas">
-        <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
-        <span>Van<em>Store</em></span>
-      </a>
-      <nav class="header-nav" aria-label="Navigasi utama">
-        <a href="#kategori">Kategori</a>
-        <a href="#produk">Produk</a>
-        <a href="#kirim">Kirim 30 menit</a>
-        <a href="#cara">Cara pesan</a>
-      </nav>
-      <a class="btn btn-wa btn-header" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        Pesan via WhatsApp
-      </a>
-    </div>
+  <div class="wrap header-in">
+    <a class="logo" href="#atas" aria-label="VanStore, kembali ke atas">
+      <span class="mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+      <span>Van<em>Store</em></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="Cari baju, bola, token listrik..." aria-label="Cari produk di VanStore">
+      <button type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>Cari</button>
+    </form>
+    <nav class="header-nav" aria-label="Navigasi utama">
+      <a href="#kategori">Kategori</a><a href="#produk">Produk</a><a href="#kirim">Kirim 30 menit</a><a href="#cara">Cara pesan</a>
+    </nav>
+    <a class="btn btn-header" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
   </div>
 </header>
 
@@ -339,184 +323,151 @@ footer a.f-wa:hover{color:var(--gold2)}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="hero-pill glass reveal"><span class="dot" aria-hidden="true"></span>Buka setiap hari · Kalibaru, Banyuwangi</p>
-        <h1 class="reveal d1">Semua ada. Sampai depan rumahmu <span class="gold">maksimal 30 menit.</span></h1>
-        <p class="lead reveal d2">
-          <strong>Baju, celana, perlengkapan olahraga, sekolah, mengaji, mainan anak, PlayStation, sampai pulsa dan paket data</strong> —
-          satu toko buat semua kebutuhanmu. Pesan lewat WhatsApp, barangnya kami antar. Tidak perlu keluar rumah, tidak perlu nunggu lama.
-        </p>
+        <span class="sticker reveal"><span class="dot" aria-hidden="true"></span>Buka setiap hari · Kalibaru, Banyuwangi</span>
+        <h1 class="reveal d1">Semua ada. Sampai depan rumahmu <span class="hl">maksimal 30 menit.</span></h1>
+        <p class="lead reveal d2"><strong>Baju, celana, perlengkapan olahraga, sekolah, mengaji, mainan anak, PlayStation, sampai pulsa dan paket data</strong> — satu toko buat semua kebutuhanmu. Pesan lewat WhatsApp, barangnya kami antar. Tidak perlu keluar rumah, tidak perlu nunggu lama.</p>
         <div class="cta-row reveal d3">
           <a class="btn btn-wa" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20belanja." target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             Belanja via WhatsApp
           </a>
-          <a class="btn btn-ghost" href="#kategori">Lihat kategori</a>
+          <a class="btn btn-white" href="#kategori">Lihat kategori</a>
         </div>
-        <p class="hero-note reveal d4">
-          Chat langsung ke <a href="https://wa.me/62895326354065" target="_blank" rel="noopener">0895-3263-54065</a> — sebut barang yang kamu cari, kami cekkan stok dan harganya.
-        </p>
+        <p class="hero-note reveal d4">Chat langsung ke <a href="https://wa.me/62895326354065" target="_blank" rel="noopener">0895-3263-54065</a> — sebut barang yang kamu cari, kami cekkan stok dan harganya.</p>
         <ul class="hero-chips reveal d5">
-          <li class="glass"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Kirim <b>maks. 30 menit</b></li>
-          <li class="glass"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><b>Bayar di tempat</b> bisa</li>
-          <li class="glass"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Harga <b>jelas di awal</b></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Kirim <b>maks. 30 menit</b></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><b>Bayar di tempat</b> bisa</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Harga <b>jelas di awal</b></li>
         </ul>
       </div>
 
       <div class="shop-zone reveal d2" aria-hidden="true">
-        <div class="bag-panel glass" id="bagPanel">
+        <div class="bag-panel">
           <div class="bag-head">
-            <div>
-              <div class="bag-title">Keranjang <em>VanStore</em></div>
-              <div class="bag-sub">Contoh pesanan yang lagi disiapkan</div>
-            </div>
+            <div><div class="bag-title">Keranjang <em>VanStore</em></div><div class="bag-sub">Contoh pesanan yang lagi disiapkan</div></div>
             <span class="bag-live">Siap kirim</span>
           </div>
           <div class="bag-row">
-            <span class="bag-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
+            <span class="bag-ic" style="background:#FFE4E6;color:#BE123C"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
             <span><span class="bag-name">Kaos polos premium</span><br><span class="bag-cat">Fashion</span></span>
             <span class="bag-price"><small>mulai</small>Rp59.000</span>
           </div>
           <div class="bag-row">
-            <span class="bag-ic v"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <span class="bag-ic" style="background:#D1FAE5;color:#047857"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
             <span><span class="bag-name">Al-Qur'an tajwid warna</span><br><span class="bag-cat">Perlengkapan mengaji</span></span>
             <span class="bag-price"><small>mulai</small>Rp75.000</span>
           </div>
           <div class="bag-row">
-            <span class="bag-ic c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>
+            <span class="bag-ic" style="background:#E0E7FF;color:#4338CA"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span>
             <span><span class="bag-name">Stik PS4</span><br><span class="bag-cat">PlayStation</span></span>
             <span class="bag-price"><small>mulai</small>Rp250.000</span>
           </div>
           <div class="bag-row">
-            <span class="bag-ic p"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+            <span class="bag-ic" style="background:#CFFAFE;color:#0E7490"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
             <span><span class="bag-name">Paket data 10GB</span><br><span class="bag-cat">Pulsa &amp; paket data</span></span>
             <span class="bag-price"><small>mulai</small>Rp28.000</span>
           </div>
           <div class="bag-foot">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 18h6"/></svg>
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 18h6"/></svg>
             <span>Diantar ke rumahmu<small>Area Kalibaru &amp; sekitarnya, bayar di tempat bisa</small></span>
           </div>
         </div>
-        <div class="float-card glass fc-delivery">
-          <span class="fc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span><small>Sampai tujuan</small>Maks. 30 menit</span>
-        </div>
-        <div class="float-card glass fc-cod">
-          <span class="fc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
-          <span><small>Pembayaran</small>Bayar di tempat</span>
-        </div>
+        <span class="float-badge fb-time">30 MENIT SAMPAI</span>
+        <span class="float-badge fb-cod">BAYAR DI TEMPAT</span>
       </div>
     </div>
   </div>
 
-  <!-- Marquee kategori -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-set"><span>Baju &amp; Celana</span><span>Olahraga</span><span>Sekolah</span><span>Mengaji</span><span>Mainan Anak</span><span>PlayStation</span><span>Pulsa &amp; Paket Data</span><span>Kirim 30 Menit</span></div>
-      <div class="marquee-set"><span>Baju &amp; Celana</span><span>Olahraga</span><span>Sekolah</span><span>Mengaji</span><span>Mainan Anak</span><span>PlayStation</span><span>Pulsa &amp; Paket Data</span><span>Kirim 30 Menit</span></div>
-    </div>
-  </div>
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <div class="marquee-set"><span>Baju &amp; Celana</span><span>Olahraga</span><span>Sekolah</span><span>Mengaji</span><span>Mainan Anak</span><span>PlayStation</span><span>Pulsa &amp; Paket Data</span><span>Kirim 30 Menit</span></div>
+    <div class="marquee-set"><span>Baju &amp; Celana</span><span>Olahraga</span><span>Sekolah</span><span>Mengaji</span><span>Mainan Anak</span><span>PlayStation</span><span>Pulsa &amp; Paket Data</span><span>Kirim 30 Menit</span></div>
+  </div></div>
 
-  <!-- Trust strip -->
-  <div class="proof">
-    <div class="wrap">
-      <div class="proof-grid glass reveal">
-        <div class="proof-item">
-          <div class="p-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <div class="p-big"><span data-count="30">30</span> <span class="unit">menit</span></div>
-          <div class="p-small">Maksimal sampai di rumahmu untuk area Kalibaru &amp; sekitarnya.</div>
-        </div>
-        <div class="proof-item">
-          <div class="p-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
-          <div class="p-big">Bayar di <span class="unit">tempat</span></div>
-          <div class="p-small">Barang sampai, baru bayar. Transfer juga bisa kalau lebih nyaman.</div>
-        </div>
-        <div class="proof-item">
-          <div class="p-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg></div>
-          <div class="p-big">Harga <span class="unit">jelas</span></div>
-          <div class="p-small">Totalnya disebut di awal sebelum barang dikirim. Tidak ada biaya siluman.</div>
-        </div>
-        <div class="proof-item">
-          <div class="p-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-          <div class="p-big"><span data-count="7">7</span> <span class="unit">hari</span></div>
-          <div class="p-small">Buka setiap hari, termasuk hari Minggu dan hari libur.</div>
-        </div>
-      </div>
+  <!-- Proof -->
+  <div class="proof"><div class="wrap"><div class="proof-grid">
+    <div class="proof-item reveal">
+      <div class="p-ic" style="background:#FFEDD5;color:#C2410C"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="p-big">30 <span class="unit">menit</span></div>
+      <div class="p-small">Maksimal sampai di rumahmu untuk area Kalibaru &amp; sekitarnya.</div>
     </div>
-  </div>
+    <div class="proof-item reveal d1">
+      <div class="p-ic" style="background:#DCFCE7;color:#15803D"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+      <div class="p-big">Bayar di <span class="unit">tempat</span></div>
+      <div class="p-small">Barang sampai, baru bayar. Transfer juga bisa kalau lebih nyaman.</div>
+    </div>
+    <div class="proof-item reveal d2">
+      <div class="p-ic" style="background:#FEF3C7;color:#B45309"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg></div>
+      <div class="p-big">Harga <span class="unit">jelas</span></div>
+      <div class="p-small">Totalnya disebut di awal sebelum barang dikirim. Tidak ada biaya siluman.</div>
+    </div>
+    <div class="proof-item reveal d3">
+      <div class="p-ic" style="background:#E0F2FE;color:#0369A1"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div class="p-big">7 <span class="unit">hari</span></div>
+      <div class="p-small">Buka setiap hari, termasuk hari Minggu dan hari libur.</div>
+    </div>
+  </div></div></div>
 
   <!-- Kategori -->
   <section id="kategori">
     <div class="wrap">
-      <p class="eyebrow reveal">01 · Kategori</p>
-      <h2 class="reveal d1">Cari apa hari ini?<br><span class="gold">Semuanya ada.</span></h2>
+      <p class="eyebrow reveal">Kategori belanja</p>
+      <h2 class="reveal d1">Cari apa hari ini? <span class="hl">Semuanya ada.</span></h2>
       <p class="section-lead reveal d2">Tujuh kategori, satu nomor WhatsApp. Klik kategori yang kamu butuhkan, pesannya sudah terisi — tinggal sebut barangnya.</p>
 
       <div class="cats">
-        <article class="card glass featured reveal">
-          <span class="num-ghost" aria-hidden="true">01</span>
-          <span class="featured-art" aria-hidden="true"></span>
-          <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
+        <article class="cat t-pink featured reveal">
+          <span class="cat-badge">Paling dicari</span>
+          <div class="icon"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
           <h3>Fashion — baju &amp; celana</h3>
           <p>Kaos, kemeja, celana jeans, jaket, sampai sepatu buat harian dan acara. Sebut ukuran dan warna yang kamu mau, kami carikan yang pas.</p>
           <div class="tag-row"><span class="tag">Kaos</span><span class="tag">Celana jeans</span><span class="tag">Jaket</span><span class="tag">Sepatu</span></div>
-          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20fashion%20(baju%2Fcelana)." target="_blank" rel="noopener">Pesan fashion
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20fashion%20(baju%2Fcelana)." target="_blank" rel="noopener">Pesan fashion <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
 
-        <article class="card glass violet reveal d1">
-          <span class="num-ghost" aria-hidden="true">02</span>
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+        <article class="cat t-sky reveal d1">
+          <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
           <h3>Perlengkapan olahraga</h3>
           <p>Bola, raket, sepatu futsal, jersey tim — buat main sore ini juga bisa, barangnya sampai sebelum pemanasan selesai.</p>
           <div class="tag-row"><span class="tag">Bola futsal</span><span class="tag">Raket</span><span class="tag">Jersey</span></div>
-          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20perlengkapan%20olahraga." target="_blank" rel="noopener">Pesan perlengkapan olahraga
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20perlengkapan%20olahraga." target="_blank" rel="noopener">Pesan perlengkapan olahraga <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
 
-        <article class="card glass cyan reveal">
-          <span class="num-ghost" aria-hidden="true">03</span>
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 22h20"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/><path d="M9 22v-5a3 3 0 0 1 6 0v5"/></svg></div>
+        <article class="cat t-amber reveal">
+          <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 22h20"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/><path d="M9 22v-5a3 3 0 0 1 6 0v5"/></svg></div>
           <h3>Perlengkapan sekolah</h3>
           <p>Tas, buku tulis, alat tulis, seragam. Kebutuhan anak sekolah beres tanpa harus ke pasar pagi-pagi.</p>
           <div class="tag-row"><span class="tag">Tas sekolah</span><span class="tag">Buku &amp; alat tulis</span><span class="tag">Seragam</span></div>
-          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20perlengkapan%20sekolah." target="_blank" rel="noopener">Pesan perlengkapan sekolah
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20perlengkapan%20sekolah." target="_blank" rel="noopener">Pesan perlengkapan sekolah <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
 
-        <article class="card glass green reveal d1">
-          <span class="num-ghost" aria-hidden="true">04</span>
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <article class="cat t-emerald reveal d1">
+          <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
           <h3>Perlengkapan mengaji</h3>
           <p>Al-Qur'an, iqra, sajadah, mukena, sarung, peci — buat anak ngaji sore ini atau buat ibadah di rumah.</p>
           <div class="tag-row"><span class="tag">Al-Qur'an</span><span class="tag">Iqra</span><span class="tag">Sajadah</span><span class="tag">Mukena</span></div>
-          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20perlengkapan%20mengaji." target="_blank" rel="noopener">Pesan perlengkapan mengaji
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20perlengkapan%20mengaji." target="_blank" rel="noopener">Pesan perlengkapan mengaji <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
 
-        <article class="card glass pink reveal d2">
-          <span class="num-ghost" aria-hidden="true">05</span>
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div>
+        <article class="cat t-violet reveal d2">
+          <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div>
           <h3>Mainan anak</h3>
           <p>Mobil remote, boneka, lego, sepeda anak. Hadiah dadakan buat si kecil, sampai sebelum dia sempat bosan menunggu.</p>
           <div class="tag-row"><span class="tag">Mobil remote</span><span class="tag">Boneka</span><span class="tag">Lego</span></div>
-          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20mainan%20anak." target="_blank" rel="noopener">Pesan mainan anak
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20mainan%20anak." target="_blank" rel="noopener">Pesan mainan anak <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
 
-        <article class="card glass violet reveal">
-          <span class="num-ghost" aria-hidden="true">06</span>
-          <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div>
+        <article class="cat t-indigo reveal">
+          <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div>
           <h3>PlayStation</h3>
           <p>Rental PS harian, stik, kaset game, dan aksesorisnya. Mabar di rumah, unitnya kami antar.</p>
           <div class="tag-row"><span class="tag">Rental PS</span><span class="tag">Stik</span><span class="tag">Kaset game</span></div>
-          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20PlayStation%20(rental%2Fstik%2Fkaset)." target="_blank" rel="noopener">Pesan PlayStation
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20PlayStation%20(rental%2Fstik%2Fkaset)." target="_blank" rel="noopener">Pesan PlayStation <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
 
-        <article class="card glass cyan wide reveal">
-          <span class="num-ghost" aria-hidden="true">07</span>
+        <article class="cat t-cyan wide reveal">
           <div class="wide-in">
-            <div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
             <div>
               <h3>Pulsa &amp; paket data</h3>
               <p>Semua operator, plus token listrik dan top up e-wallet. Kuota habis tengah malam pun beres — yang ini tidak perlu diantar, langsung masuk.</p>
@@ -527,13 +478,12 @@ footer a.f-wa:hover{color:var(--gold2)}
                 <span class="logo-chip"><img src="data:image/png;base64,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" alt="Logo ShopeePay" loading="lazy"></span>
               </div>
             </div>
-            <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20beli%20pulsa%20atau%20paket%20data." target="_blank" rel="noopener">Beli pulsa &amp; data
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <a class="card-link" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20beli%20pulsa%20atau%20paket%20data." target="_blank" rel="noopener">Beli pulsa &amp; data <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
         </article>
       </div>
 
-      <div class="pay-strip glass reveal">
+      <div class="pay-strip reveal">
         <div class="pay-grid">
           <div class="pay-block">
             <h3>Top up semua e-wallet</h3>
@@ -573,8 +523,8 @@ footer a.f-wa:hover{color:var(--gold2)}
   <!-- Produk -->
   <section id="produk" style="padding-top:8px">
     <div class="wrap">
-      <p class="eyebrow reveal">02 · Produk</p>
-      <h2 class="reveal d1">Lagi banyak <span class="gold">dicari</span></h2>
+      <p class="eyebrow reveal">Produk pilihan</p>
+      <h2 class="reveal d1">Lagi banyak <span class="hl">dicari</span></h2>
       <p class="section-lead reveal d2">Sebagian contoh barang dan harga mulainya. Stok dan harga persisnya kami konfirmasi di WhatsApp sebelum barang dikirim.</p>
 
       <div class="filters reveal" role="group" aria-label="Saring produk berdasarkan kategori">
@@ -589,148 +539,106 @@ footer a.f-wa:hover{color:var(--gold2)}
       </div>
 
       <div class="products" id="productGrid">
-        <article class="product glass reveal" data-cat="fashion">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><span class="p-cat">Fashion</span></div>
-          <h3>Kaos polos premium</h3>
-          <p>Bahan adem, jahitan rapi, banyak pilihan warna dan ukuran S sampai XXL.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp59.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Kaos%20polos%20premium." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal" data-cat="fashion" data-search="kaos polos premium baju fashion">
+          <div class="p-media" style="background:#FFE4E6"><span class="p-tag">Terlaris</span><span class="p-cat">Fashion</span><span class="p-ic" style="color:#BE123C"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span></div>
+          <div class="p-body"><h3>Kaos polos premium</h3><p>Bahan adem, jahitan rapi, banyak pilihan warna dan ukuran S sampai XXL.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp59.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Kaos%20polos%20premium." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass violet reveal d1" data-cat="fashion">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12l1 20h-6l-1-9-1 9H5z"/><path d="M6 2v4h12V2"/></svg></span><span class="p-cat">Fashion</span></div>
-          <h3>Celana jeans</h3>
-          <p>Model slim dan regular, bahan melar nyaman buat dipakai seharian.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp129.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Celana%20jeans." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal d1" data-cat="fashion" data-search="celana jeans fashion">
+          <div class="p-media" style="background:#E0E7FF"><span class="p-tag">30 menit</span><span class="p-cat">Fashion</span><span class="p-ic" style="color:#4338CA"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12l1 20h-6l-1-9-1 9H5z"/><path d="M6 2v4h12V2"/></svg></span></div>
+          <div class="p-body"><h3>Celana jeans</h3><p>Model slim dan regular, bahan melar nyaman buat dipakai seharian.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp129.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Celana%20jeans." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass cyan reveal d2" data-cat="olahraga">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="p-cat">Olahraga</span></div>
-          <h3>Bola futsal</h3>
-          <p>Ukuran standar, pantulan stabil, awet buat latihan rutin di lapangan semen.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp85.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Bola%20futsal." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal d2" data-cat="olahraga" data-search="bola futsal olahraga">
+          <div class="p-media" style="background:#E0F2FE"><span class="p-tag">Siap main</span><span class="p-cat">Olahraga</span><span class="p-ic" style="color:#0369A1"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></div>
+          <div class="p-body"><h3>Bola futsal</h3><p>Ukuran standar, pantulan stabil, awet buat latihan rutin di lapangan semen.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp85.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Bola%20futsal." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass pink reveal" data-cat="sekolah">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 22h20"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/><path d="M9 22v-5a3 3 0 0 1 6 0v5"/></svg></span><span class="p-cat">Sekolah</span></div>
-          <h3>Tas sekolah anak</h3>
-          <p>Ringan, banyak kantong, motif lucu buat anak TK sampai SD.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp95.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Tas%20sekolah%20anak." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal" data-cat="sekolah" data-search="tas sekolah anak">
+          <div class="p-media" style="background:#FEF3C7"><span class="p-tag">Anak suka</span><span class="p-cat">Sekolah</span><span class="p-ic" style="color:#B45309"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M2 22h20"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/><path d="M9 22v-5a3 3 0 0 1 6 0v5"/></svg></span></div>
+          <div class="p-body"><h3>Tas sekolah anak</h3><p>Ringan, banyak kantong, motif lucu buat anak TK sampai SD.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp95.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Tas%20sekolah%20anak." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass green reveal d1" data-cat="mengaji">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="p-cat">Mengaji</span></div>
-          <h3>Al-Qur'an tajwid warna</h3>
-          <p>Huruf besar dan jelas, tanda tajwid berwarna, enak buat belajar dan tadarus.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp75.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Al-Qur%27an%20tajwid%20warna." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal d1" data-cat="mengaji" data-search="al quran tajwid warna mengaji">
+          <div class="p-media" style="background:#D1FAE5"><span class="p-tag">Terlaris</span><span class="p-cat">Mengaji</span><span class="p-ic" style="color:#047857"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span></div>
+          <div class="p-body"><h3>Al-Qur'an tajwid warna</h3><p>Huruf besar dan jelas, tanda tajwid berwarna, enak buat belajar dan tadarus.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp75.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Al-Qur%27an%20tajwid%20warna." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass green reveal d2" data-cat="mengaji">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 6l3 4H9z"/><path d="M9 18h6"/></svg></span><span class="p-cat">Mengaji</span></div>
-          <h3>Sajadah travel</h3>
-          <p>Tipis dan ringan, gampang dilipat masuk tas. Praktis buat di jalan dan di tempat kerja.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp35.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Sajadah%20travel." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal d2" data-cat="mengaji" data-search="sajadah travel mengaji">
+          <div class="p-media" style="background:#CCFBF1"><span class="p-tag">Praktis</span><span class="p-cat">Mengaji</span><span class="p-ic" style="color:#0F766E"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 6l3 4H9z"/><path d="M9 18h6"/></svg></span></div>
+          <div class="p-body"><h3>Sajadah travel</h3><p>Tipis dan ringan, gampang dilipat masuk tas. Praktis buat di jalan dan di tempat kerja.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp35.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Sajadah%20travel." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass pink reveal" data-cat="mainan">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span class="p-cat">Mainan anak</span></div>
-          <h3>Mobil remote control</h3>
-          <p>Jangkauan jauh, baterai awet. Favorit anak-anak buat main di halaman.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp110.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Mobil%20remote%20control." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal" data-cat="mainan" data-search="mobil remote control mainan anak">
+          <div class="p-media" style="background:#EDE9FE"><span class="p-tag">Favorit anak</span><span class="p-cat">Mainan anak</span><span class="p-ic" style="color:#6D28D9"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span></div>
+          <div class="p-body"><h3>Mobil remote control</h3><p>Jangkauan jauh, baterai awet. Favorit anak-anak buat main di halaman.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp110.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Mobil%20remote%20control." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass violet reveal d1" data-cat="ps">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span><span class="p-cat">PlayStation</span></div>
-          <h3>Stik PS4</h3>
-          <p>Responsif, analog halus, siap buat mabar tanpa drama stik ngedrift.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp250.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Stik%20PS4." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal d1" data-cat="ps" data-search="stik ps4 playstation game">
+          <div class="p-media" style="background:#E0E7FF"><span class="p-tag">Siap mabar</span><span class="p-cat">PlayStation</span><span class="p-ic" style="color:#4338CA"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span></div>
+          <div class="p-body"><h3>Stik PS4</h3><p>Responsif, analog halus, siap buat mabar tanpa drama stik ngedrift.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp250.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan%20Stik%20PS4." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass violet reveal d2" data-cat="ps">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="p-cat">PlayStation</span></div>
-          <h3>Rental PS per hari</h3>
-          <p>Unit plus stik diantar ke rumahmu. Tinggal colok, langsung main seharian.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp50.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20Rental%20PS%20per%20hari." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal d2" data-cat="ps" data-search="rental ps playstation per hari">
+          <div class="p-media" style="background:#DBEAFE"><span class="p-tag">Diantar</span><span class="p-cat">PlayStation</span><span class="p-ic" style="color:#1D4ED8"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span></div>
+          <div class="p-body"><h3>Rental PS per hari</h3><p>Unit plus stik diantar ke rumahmu. Tinggal colok, langsung main seharian.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp50.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20Rental%20PS%20per%20hari." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
 
-        <article class="product glass cyan reveal" data-cat="pulsa">
-          <div class="p-top"><span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><span class="p-cat">Pulsa &amp; data</span></div>
-          <h3>Paket data 10GB</h3>
-          <p>Semua operator. Sebut nomornya, kuota langsung masuk tanpa nunggu kurir.</p>
-          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp28.000</b></span>
-          <a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20beli%20Paket%20data%2010GB." target="_blank" rel="noopener">Pesan</a></div>
+        <article class="product reveal" data-cat="pulsa" data-search="paket data 10gb pulsa kuota token listrik">
+          <div class="p-media" style="background:#CFFAFE"><span class="p-tag">Langsung masuk</span><span class="p-cat">Pulsa &amp; data</span><span class="p-ic" style="color:#0E7490"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span></div>
+          <div class="p-body"><h3>Paket data 10GB</h3><p>Semua operator. Sebut nomornya, kuota langsung masuk tanpa nunggu kurir.</p>
+          <div class="p-bottom"><span class="price"><small>Mulai</small><b>Rp28.000</b></span><a class="order-btn" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20beli%20Paket%20data%2010GB." target="_blank" rel="noopener">Pesan</a></div></div>
         </article>
       </div>
 
-      <div class="empty-msg glass" id="emptyMsg">Belum ada contoh produk di kategori ini. Tanya langsung saja lewat <a href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20tanya%20stok%20barang." target="_blank" rel="noopener">WhatsApp</a>, kami cekkan stoknya.</div>
-
+      <div class="empty-msg" id="emptyMsg">Belum ada contoh produk yang cocok. Tanya langsung saja lewat <a href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20tanya%20stok%20barang." target="_blank" rel="noopener">WhatsApp</a>, kami cekkan stoknya.</div>
       <p class="products-note reveal">Barang yang kamu cari tidak ada di daftar? <a href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20lagi%20cari%20barang%2C%20bisa%20dibantu%3F" target="_blank" rel="noopener">Tanya saja — kami jual semuanya.</a></p>
     </div>
   </section>
 
   <!-- Kirim 30 menit -->
-  <section id="kirim" aria-labelledby="kirim-judul" style="padding-top:8px">
-    <div class="wrap">
-      <div class="fast-panel glass reveal">
-        <div class="fast-copy">
-          <p class="eyebrow">03 · Pengiriman</p>
-          <h2 id="kirim-judul">Pesan sekarang, <span class="gold">30 menit sampai.</span></h2>
-          <p>
-            VanStore ada di <strong>Kalibaru, Banyuwangi</strong>, dan kurir kami siap jalan begitu pesananmu terkonfirmasi.
-            Buat area Kalibaru dan sekitarnya, barang sampai di depan rumahmu <strong>maksimal 30 menit</strong>.
-          </p>
-          <p>
-            Bayarnya fleksibel: <strong>bayar di tempat</strong> saat barang sampai, atau transfer kalau kamu lebih suka.
-            Totalnya selalu disebut di awal, jadi tidak ada kejutan di depan pintu.
-          </p>
-        </div>
-        <div class="fast-amount">
-          <div class="f-label">Siap kirim maksimal</div>
-          <div class="f-value">30 menit</div>
-          <div class="f-note">area <b>Kalibaru &amp; sekitarnya</b></div>
-        </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,64 480,0 720,28 C960,56 1200,4 1440,32 L1440,60 L0,60 Z" fill="#14532D"/></svg>
+  <section class="fast" id="kirim" aria-labelledby="kirim-judul">
+    <div class="wrap fast-grid">
+      <div>
+        <p class="eyebrow reveal">Pengiriman kilat</p>
+        <h2 id="kirim-judul" class="reveal d1">Pesan sekarang, <span class="hl">30 menit sampai.</span></h2>
+        <p class="reveal d2">VanStore ada di <strong>Kalibaru, Banyuwangi</strong>, dan kurir kami siap jalan begitu pesananmu terkonfirmasi. Buat area Kalibaru dan sekitarnya, barang sampai di depan rumahmu <strong>maksimal 30 menit</strong>.</p>
+        <p class="reveal d3">Bayarnya fleksibel: <strong>bayar di tempat</strong> saat barang sampai, atau transfer kalau kamu lebih suka. Totalnya selalu disebut di awal, jadi tidak ada kejutan di depan pintu.</p>
+      </div>
+      <div class="fast-amount reveal d2">
+        <div class="f-label">Siap kirim maksimal</div>
+        <div class="f-value">30 menit</div>
+        <div class="f-note">area <b>Kalibaru &amp; sekitarnya</b></div>
       </div>
     </div>
   </section>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin-top:-1px"><path d="M0,32 C240,64 480,0 720,28 C960,56 1200,4 1440,32 L1440,60 L0,60 Z" fill="#14532D"/></svg>
 
   <!-- Cara pesan -->
-  <section id="cara" aria-labelledby="cara-judul" style="padding-top:8px">
+  <section id="cara" aria-labelledby="cara-judul">
     <div class="wrap">
-      <p class="eyebrow reveal">04 · Cara pesan</p>
-      <h2 id="cara-judul" class="reveal d1">Tiga langkah, <span class="gold">barang meluncur.</span></h2>
+      <p class="eyebrow reveal">Cara pesan</p>
+      <h2 id="cara-judul" class="reveal d1">Tiga langkah, <span class="hl">barang meluncur.</span></h2>
       <p class="section-lead reveal d2">Tidak perlu aplikasi, tidak perlu daftar akun. Cukup WhatsApp.</p>
 
       <ol class="steps">
-        <li class="step glass reveal">
-          <div class="num" aria-hidden="true">1</div>
-          <h3>Chat barang yang dicari</h3>
-          <p>Kirim pesan WhatsApp berisi barang yang kamu butuhkan — baju ukuran apa, bola futsal, stik PS, apa pun. Foto contoh juga boleh.</p>
-        </li>
-        <li class="step glass reveal d1">
-          <div class="num" aria-hidden="true">2</div>
-          <h3>Harga &amp; stok dikonfirmasi</h3>
-          <p>Kami cek stoknya dan sebutkan total harganya di awal. Kamu setuju, barang langsung disiapkan dan dikirim.</p>
-        </li>
-        <li class="step glass reveal d2">
-          <div class="num" aria-hidden="true">3</div>
-          <h3>Diantar, bayar di tempat</h3>
-          <p>Barang sampai maksimal 30 menit untuk area Kalibaru &amp; sekitarnya. Bayar tunai di tempat atau transfer, bebas pilih.</p>
-        </li>
+        <li class="step reveal"><div class="num" aria-hidden="true">1</div><h3>Chat barang yang dicari</h3><p>Kirim pesan WhatsApp berisi barang yang kamu butuhkan — baju ukuran apa, bola futsal, stik PS, apa pun. Foto contoh juga boleh.</p></li>
+        <li class="step reveal d1"><div class="num" aria-hidden="true">2</div><h3>Harga &amp; stok dikonfirmasi</h3><p>Kami cek stoknya dan sebutkan total harganya di awal. Kamu setuju, barang langsung disiapkan dan dikirim.</p></li>
+        <li class="step reveal d2"><div class="num" aria-hidden="true">3</div><h3>Diantar, bayar di tempat</h3><p>Barang sampai maksimal 30 menit untuk area Kalibaru &amp; sekitarnya. Bayar tunai di tempat atau transfer, bebas pilih.</p></li>
       </ol>
 
-      <div class="cta-banner glass reveal">
-        <div>
-          <h3>Lagi butuh apa? Chat saja.</h3>
-          <p>Buka setiap hari. Sebut barangnya, kami antar maksimal 30 menit.</p>
-        </div>
+      <div class="cta-banner reveal">
+        <div><h3>Lagi butuh apa? Chat saja.</h3><p>Buka setiap hari. Sebut barangnya, kami antar maksimal 30 menit.</p></div>
         <a class="btn btn-wa" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           Pesan via WhatsApp
@@ -738,7 +646,6 @@ footer a.f-wa:hover{color:var(--gold2)}
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
@@ -747,33 +654,20 @@ footer a.f-wa:hover{color:var(--gold2)}
       <div>
         <div class="f-logo"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span>Van<em>Store</em></span></div>
         <p>Online shop serba ada untuk warga Kalibaru dan sekitarnya. Kami menjual semuanya — pesan lewat WhatsApp, barang diantar maksimal 30 menit.</p>
-        <div class="footer-cats">
-          <span class="tag">Fashion</span><span class="tag">Olahraga</span><span class="tag">Sekolah</span><span class="tag">Mengaji</span><span class="tag">Mainan anak</span><span class="tag">PlayStation</span><span class="tag">Pulsa &amp; data</span>
-        </div>
+        <div class="footer-cats"><span class="tag">Fashion</span><span class="tag">Olahraga</span><span class="tag">Sekolah</span><span class="tag">Mengaji</span><span class="tag">Mainan anak</span><span class="tag">PlayStation</span><span class="tag">Pulsa &amp; data</span></div>
       </div>
-      <div>
-        <div class="f-head">Area kirim</div>
-        <p>Kalibaru &amp; sekitarnya<br>Kabupaten Banyuwangi<br>Siap kirim maksimal 30 menit</p>
-      </div>
-      <div>
-        <div class="f-head">Pesan sekarang</div>
-        <p>WhatsApp<br>
-          <a class="f-wa" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            0895-3263-54065
-          </a>
-        </p>
-      </div>
+      <div><div class="f-head">Area kirim</div><p>Kalibaru &amp; sekitarnya<br>Kabupaten Banyuwangi<br>Siap kirim maksimal 30 menit</p></div>
+      <div><div class="f-head">Pesan sekarang</div><p>WhatsApp<br>
+        <a class="f-wa" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          0895-3263-54065</a></p></div>
     </div>
-    <div class="footer-bottom">
-      <span>VanStore, Kalibaru, Banyuwangi.</span>
-      <span>Buka setiap hari, termasuk hari libur.</span>
-    </div>
+    <div class="footer-bottom"><span>VanStore, Kalibaru, Banyuwangi.</span><span>Buka setiap hari, termasuk hari libur.</span></div>
   </div>
 </footer>
 
-<div class="mobile-bar glass">
-  <a class="btn btn-ghost" href="#kategori">Kategori</a>
+<div class="mobile-bar">
+  <a class="btn btn-white" href="#kategori">Kategori</a>
   <a class="btn btn-wa" href="https://wa.me/62895326354065?text=Halo%20VanStore%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     Pesan — kirim 30 menit
@@ -784,7 +678,6 @@ footer a.f-wa:hover{color:var(--gold2)}
 (function(){
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Reveal on scroll */
   var revealEls = document.querySelectorAll(".reveal");
   if (reduced || !("IntersectionObserver" in window)) {
     revealEls.forEach(function(el){ el.classList.add("in"); });
@@ -793,87 +686,53 @@ footer a.f-wa:hover{color:var(--gold2)}
       entries.forEach(function(e){
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.05, rootMargin: "0px 0px 14% 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px 12% 0px" });
     revealEls.forEach(function(el){ io.observe(el); });
   }
 
-  /* Animated counters */
-  function runCounter(el){
-    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-    if (reduced) { el.textContent = target; return; }
-    var start = null, dur = 1200;
-    function tick(ts){
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  var counters = document.querySelectorAll("[data-count]");
-  if ("IntersectionObserver" in window) {
-    var cio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function(el){ cio.observe(el); });
-  } else {
-    counters.forEach(runCounter);
-  }
-
-  /* Product filter */
   var filterBtns = document.querySelectorAll(".filter-btn");
   var products = document.querySelectorAll(".product");
   var emptyMsg = document.getElementById("emptyMsg");
+  var activeFilter = "semua";
+  var searchTerm = "";
+
+  function applyFilters(){
+    var visible = 0;
+    products.forEach(function(p){
+      var catOk = (activeFilter === "semua" || p.getAttribute("data-cat") === activeFilter);
+      var hay = (p.getAttribute("data-search") || "") + " " + p.textContent.toLowerCase();
+      var searchOk = (!searchTerm || hay.indexOf(searchTerm) !== -1);
+      var show = catOk && searchOk;
+      p.hidden = !show;
+      if (show) { visible++; p.classList.add("in"); }
+    });
+    if (emptyMsg) emptyMsg.classList.toggle("show", visible === 0);
+  }
+
   filterBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
-      var f = btn.getAttribute("data-filter");
+      activeFilter = btn.getAttribute("data-filter");
       filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      var visible = 0;
-      products.forEach(function(p){
-        var show = (f === "semua" || p.getAttribute("data-cat") === f);
-        p.hidden = !show;
-        if (show) { visible++; p.classList.add("in"); }
-      });
-      if (emptyMsg) emptyMsg.classList.toggle("show", visible === 0);
+      applyFilters();
     });
   });
 
-  /* Card spotlight + hero panel tilt (pointer devices only) */
-  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".card").forEach(function(card){
-      card.addEventListener("pointermove", function(ev){
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
-        card.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
-      });
+  var form = document.getElementById("searchForm");
+  var input = document.getElementById("searchInput");
+  if (form && input) {
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      searchTerm = input.value.trim().toLowerCase();
+      activeFilter = "semua";
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-filter") === "semua" ? "true" : "false"); });
+      applyFilters();
+      var target = document.getElementById("produk");
+      if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     });
-    var zone = document.querySelector(".shop-zone");
-    var panel = document.getElementById("bagPanel");
-    if (zone && panel) {
-      zone.addEventListener("pointermove", function(ev){
-        var r = zone.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width - 0.5;
-        var y = (ev.clientY - r.top) / r.height - 0.5;
-        panel.style.transform = "rotate(-1.6deg) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 8) + "deg)";
-      });
-      zone.addEventListener("pointerleave", function(){
-        panel.style.transform = "rotate(-1.6deg)";
-      });
-    }
+    input.addEventListener("input", function(){
+      if (!input.value.trim() && searchTerm) { searchTerm = ""; applyFilters(); }
+    });
   }
-
-  /* Scroll progress */
-  var progress = document.getElementById("progress");
-  function onScroll(){
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var p = max > 0 ? (window.scrollY / max) : 0;
-    if (progress) progress.style.width = (p * 100) + "%";
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 })();
 </script>
 </body>
