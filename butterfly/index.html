@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Simulasi Efek Kupu-Kupu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#05050f; --bg2:#0a0a22; --panel:#0d0d26; --panel2:#12122e;
+        --line:#26265a; --line-neon:#3b3b8f;
+        --txt:#f2f2ff; --muted:#a5a5d6; --muted2:#7c7cb3;
+        --biru:#38bdf8; --biru-glow:#0ea5e9;
+        --kuning:#fde047; --kuning-glow:#eab308;
+        --hijau:#34d399; --oren:#fb923c; --merah:#fb7185;
+        --mono:'JetBrains Mono', ui-monospace, monospace;
+        --sans:'Archivo', system-ui, -apple-system, sans-serif;
+      }
+      html{ background:var(--bg); }
+      body{
+        margin:0; font-family:var(--sans); color:var(--txt);
+        background:
+          radial-gradient(700px 420px at 15% -5%, rgba(14,165,233,.28), transparent 60%),
+          radial-gradient(700px 500px at 90% 0%, rgba(234,179,8,.16), transparent 55%),
+          radial-gradient(900px 700px at 50% 110%, rgba(99,102,241,.20), transparent 60%),
+          linear-gradient(180deg, var(--bg2), var(--bg) 340px);
+        min-height:100vh;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:18px 16px 40px; }
+      /* ---------- Judul ---------- */
+      .judul{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 18px; margin:4px 0 6px; }
+      h1{
+        margin:0; font-size:clamp(2rem, 8.5vw, 3.6rem); font-weight:900; line-height:.98;
+        letter-spacing:-.02em; text-transform:uppercase;
+      }
+      h1 .grad{
+        background:linear-gradient(92deg, var(--biru) 10%, #a5b4fc 45%, var(--kuning) 90%);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+      }
+      .sub{ margin:0 0 14px; color:var(--muted); font-size:1rem; line-height:1.55; max-width:640px; }
+      .sub strong{ color:var(--txt); }
+      .sub .a{ color:var(--biru); font-weight:700; } .sub .b{ color:var(--kuning); font-weight:700; }
+      /* ---------- Panggung canvas ---------- */
+      .panggung{
+        position:relative; border:1px solid var(--line-neon); border-radius:20px; overflow:hidden;
+        background:#07071a;
+        box-shadow:0 0 0 1px rgba(56,189,248,.12), 0 0 42px rgba(56,189,248,.14), 0 24px 60px rgba(0,0,0,.55);
+      }
+      canvas#utama{ display:block; width:100%; height:auto; }
+      .panggung-bar{
+        position:absolute; top:10px; left:10px; right:10px; display:flex; flex-wrap:wrap; gap:8px;
+        justify-content:space-between; align-items:flex-start; pointer-events:none;
+      }
+      .chip-live{
+        display:inline-flex; align-items:center; gap:8px; pointer-events:none;
+        background:rgba(5,5,20,.78); border:1px solid var(--line-neon); border-radius:999px;
+        padding:8px 13px; font-family:var(--mono); font-size:.78rem; font-weight:700; letter-spacing:.06em;
+      }
+      .dot-live{ width:9px; height:9px; border-radius:50%; background:var(--hijau); box-shadow:0 0 10px var(--hijau); animation:kedip 1.4s infinite; }
+      @keyframes kedip{ 0%,100%{opacity:1} 50%{opacity:.35} }
+      .legenda{ display:flex; gap:8px; flex-wrap:wrap; }
+      .leg{
+        display:inline-flex; align-items:center; gap:7px; background:rgba(5,5,20,.78);
+        border:1px solid var(--line); border-radius:999px; padding:8px 12px; font-size:.8rem; font-weight:700;
+      }
+      .leg i{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+      .leg.a i{ background:var(--biru); box-shadow:0 0 9px var(--biru-glow); }
+      .leg.b i{ background:var(--kuning); box-shadow:0 0 9px var(--kuning-glow); }
+      .cuaca-label{
+        position:absolute; bottom:10px; left:10px; right:10px; display:none; gap:8px; flex-wrap:wrap; pointer-events:none;
+      }
+      .cuaca-label.tampil{ display:flex; }
+      .cuaca-label span{
+        background:rgba(5,5,20,.82); border:1px solid var(--line-neon); border-radius:10px;
+        padding:8px 12px; font-family:var(--mono); font-size:.82rem; font-weight:700;
+      }
+      /* ---------- Panel angka ---------- */
+      .panel-angka{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 10px; }
+      .stat{
+        background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line);
+        border-radius:16px; padding:13px 14px 11px; min-width:0;
+      }
+      .stat .label{ font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted2); margin-bottom:6px; }
+      .stat .nilai{ font-family:var(--mono); font-weight:800; font-size:clamp(1.05rem,4.6vw,1.6rem); line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .stat .kecil{ font-size:.8rem; color:var(--muted); margin-top:4px; line-height:1.4; }
+      #nilaiStatus{ white-space:normal; }
+      .status-sama{ color:var(--hijau) !important; } .status-pisah{ color:var(--oren) !important; } .status-beda{ color:var(--merah) !important; }
+      /* ---------- Grafik selisih ---------- */
+      .grafik-box{
+        background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line);
+        border-radius:16px; padding:12px 14px 10px; margin-bottom:16px;
+      }
+      .grafik-box .label{ font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted2); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+      .grafik-box .label em{ font-style:normal; color:var(--muted); letter-spacing:0; text-transform:none; font-weight:500; }
+      canvas#grafik{ display:block; width:100%; height:96px; }
+      /* ---------- Kontrol ---------- */
+      .kontrol{
+        background:linear-gradient(180deg, rgba(18,18,46,.92), rgba(13,13,38,.92));
+        border:1px solid var(--line-neon); border-radius:20px; padding:18px 16px 16px;
+        box-shadow:0 18px 44px rgba(0,0,0,.45);
+      }
+      .kontrol h2{ margin:0 0 4px; font-size:1.15rem; font-weight:900; letter-spacing:-.01em; }
+      .kontrol .hint{ margin:0 0 14px; color:var(--muted); font-size:.9rem; line-height:1.5; }
+      .grid-input{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .field label{ display:flex; align-items:center; gap:8px; font-weight:800; font-size:.9rem; margin-bottom:7px; }
+      .field label i{ width:12px; height:12px; border-radius:50%; display:inline-block; flex:none; }
+      .field.a label i{ background:var(--biru); box-shadow:0 0 9px var(--biru-glow); }
+      .field.b label i{ background:var(--kuning); box-shadow:0 0 9px var(--kuning-glow); }
+      .field input{
+        width:100%; background:#06061a; color:var(--txt); border:1.5px solid var(--line-neon); border-radius:12px;
+        font-family:var(--mono); font-size:1.02rem; font-weight:700; padding:12px 13px; min-height:52px;
+      }
+      .field.a input:focus{ outline:2px solid var(--biru); outline-offset:1px; }
+      .field.b input:focus{ outline:2px solid var(--kuning); outline-offset:1px; }
+      .field .ket{ font-size:.78rem; color:var(--muted2); margin-top:6px; font-family:var(--mono); }
+      .galat{ display:none; margin:10px 0 0; color:var(--merah); font-size:.88rem; font-weight:700; }
+      .galat.tampil{ display:block; }
+      .baris-label{ font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted2); margin:18px 0 8px; }
+      .preset{ display:flex; flex-wrap:wrap; gap:9px; }
+      .preset button, .mode button{
+        font-family:var(--sans); cursor:pointer; border-radius:12px; border:1.5px solid var(--line-neon);
+        background:#0a0a24; color:var(--txt); font-weight:800; font-size:.95rem; padding:12px 16px; min-height:48px;
+        transition:background .15s, border-color .15s, transform .1s;
+      }
+      .preset button small{ display:block; font-family:var(--mono); font-weight:500; font-size:.7rem; color:var(--muted); margin-top:2px; }
+      .preset button.aktif{ background:linear-gradient(120deg, rgba(14,165,233,.35), rgba(234,179,8,.28)); border-color:var(--biru); }
+      .preset button:active, .mode button:active{ transform:scale(.97); }
+      .mode{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+      .mode button{ padding:12px 8px; font-size:.92rem; line-height:1.3; }
+      .mode button.aktif{ background:linear-gradient(120deg, rgba(14,165,233,.4), rgba(99,102,241,.35)); border-color:var(--biru); box-shadow:0 0 18px rgba(56,189,248,.25); }
+      .kecepatan{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+      .kecepatan output{ font-family:var(--mono); font-weight:800; font-size:1.05rem; color:var(--kuning); min-width:52px; }
+      input[type="range"]{ flex:1 1 200px; accent-color:var(--biru); height:44px; cursor:pointer; }
+      .aksi{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:10px; margin-top:20px; }
+      .aksi button{
+        font-family:var(--sans); cursor:pointer; border-radius:14px; font-weight:900; font-size:1rem;
+        padding:14px 10px; min-height:56px; border:1.5px solid transparent; transition:transform .1s, filter .15s;
+      }
+      .aksi button:active{ transform:scale(.97); }
+      .btn-main{ background:linear-gradient(120deg, var(--biru-glow), #6366f1 60%, var(--kuning-glow)); color:#fff; box-shadow:0 8px 26px rgba(14,165,233,.35); }
+      .btn-main.jeda{ background:linear-gradient(120deg, #f59e0b, #ef4444); box-shadow:0 8px 26px rgba(245,158,11,.3); }
+      .btn-sek{ background:#0a0a24; color:var(--txt); border-color:var(--line-neon) !important; }
+      /* ---------- Penjelasan ---------- */
+      .jelas{ margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .kartu{
+        background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:17px 17px 14px;
+      }
+      .kartu h3{ margin:0 0 8px; font-size:1.02rem; font-weight:900; }
+      .kartu p{ margin:0 0 9px; color:var(--muted); line-height:1.62; font-size:.94rem; }
+      .kartu p:last-child{ margin-bottom:0; }
+      .kartu strong{ color:var(--txt); }
+      .kartu .mono{ font-family:var(--mono); color:var(--kuning); font-weight:700; }
+      .kartu.lebar{ grid-column:1 / -1; }
+      .langkah{ margin:0; padding:0; list-style:none; counter-reset:langkah; }
+      .langkah li{ counter-increment:langkah; display:flex; gap:12px; padding:9px 0; border-top:1px dashed var(--line); color:var(--muted); line-height:1.55; font-size:.94rem; }
+      .langkah li:first-child{ border-top:none; padding-top:2px; }
+      .langkah li::before{
+        content:counter(langkah); flex:none; width:28px; height:28px; border-radius:50%;
+        background:linear-gradient(120deg, rgba(14,165,233,.4), rgba(234,179,8,.35)); border:1px solid var(--line-neon);
+        display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:800; font-size:.85rem; color:var(--txt);
+      }
+      .langkah strong{ color:var(--txt); }
+      footer{ margin-top:24px; color:var(--muted2); font-size:.82rem; line-height:1.6; text-align:center; }
+      @media (max-width:640px){
+        .panel-angka{ grid-template-columns:1fr 1fr; }
+        .stat.status{ grid-column:1 / -1; }
+        .grid-input{ grid-template-columns:1fr; }
+        .jelas{ grid-template-columns:1fr; }
+        .aksi{ grid-template-columns:1fr 1fr; }
+        .btn-main{ grid-column:1 / -1; }
+        .mode{ grid-template-columns:1fr; }
+        .mode button{ min-height:52px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="judul">
+        <h1>Efek <span class="grad">Kupu-Kupu</span></h1>
+      </div>
+      <p class="sub">
+        Dua ramalan dijalankan dengan rumus yang <strong>persis sama</strong>. Bedanya cuma angka awal:
+        <span class="a">Ramalan A</span> mulai dari <strong>0,000000009</strong> dan
+        <span class="b">Ramalan B</span> dari <strong>0,000000008</strong> — selisih satu per satu miliar.
+        Tonton keduanya: lama menempel, lalu tiba-tiba pisah jalan. Kamu bisa ganti angkanya sendiri di bawah.
+      </p>
+
+      <!-- Panggung -->
+      <section class="panggung" aria-label="Panggung simulasi">
+        <canvas id="utama" width="780" height="620"></canvas>
+        <div class="panggung-bar">
+          <span class="chip-live"><span class="dot-live"></span><span id="chipMode">MODE KUPU-KUPU</span></span>
+          <span class="legenda">
+            <span class="leg a"><i></i>Ramalan A</span>
+            <span class="leg b"><i></i>Ramalan B</span>
+          </span>
+        </div>
+        <div class="cuaca-label" id="cuacaLabel">
+          <span id="cuacaA">A: —</span>
+          <span id="cuacaB">B: —</span>
+        </div>
+      </section>
+
+      <!-- Panel angka -->
+      <section class="panel-angka" aria-label="Angka simulasi langsung">
+        <div class="stat">
+          <div class="label">Waktu simulasi</div>
+          <div class="nilai" id="nilaiWaktu">0,00</div>
+          <div class="kecil">satuan waktu model Lorenz</div>
+        </div>
+        <div class="stat">
+          <div class="label">Selisih dua ramalan</div>
+          <div class="nilai" id="nilaiSelisih">0</div>
+          <div class="kecil">jarak posisi A dan B saat ini</div>
+        </div>
+        <div class="stat status">
+          <div class="label">Status ramalan</div>
+          <div class="nilai status-sama" id="nilaiStatus">Masih sama</div>
+          <div class="kecil" id="ketStatus">Dua garis masih menempel persis.</div>
+        </div>
+      </section>
+
+      <!-- Grafik selisih -->
+      <section class="grafik-box" aria-label="Grafik selisih">
+        <div class="label"><span>Grafik selisih (skala log)</span><em>naik curam = selisih meledak</em></div>
+        <canvas id="grafik" width="780" height="96"></canvas>
+      </section>
+
+      <!-- Kontrol -->
+      <section class="kontrol" aria-label="Kontrol simulasi">
+        <h2>Tentukan Angkamu Sendiri</h2>
+        <p class="hint">Isi angka awal X untuk tiap ramalan (Y dan Z otomatis mulai dari 1). Mengubah angka akan mengulang simulasi dari awal.</p>
+        <div class="grid-input">
+          <div class="field a">
+            <label for="inputA"><i></i>Angka awal Ramalan A</label>
+            <input id="inputA" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.000000009" />
+            <div class="ket" id="ketA">dibaca: 9 × 10⁻⁹</div>
+          </div>
+          <div class="field b">
+            <label for="inputB"><i></i>Angka awal Ramalan B</label>
+            <input id="inputB" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.000000008" />
+            <div class="ket" id="ketB">dibaca: 8 × 10⁻⁹</div>
+          </div>
+        </div>
+        <p class="galat" id="galat">Angkanya belum valid. Pakai angka biasa, contoh: 0.000000009 atau 0.001</p>
+
+        <div class="baris-label">Preset selisih — atur Ramalan B dari Ramalan A</div>
+        <div class="preset" id="presetBar">
+          <button type="button" data-delta="0.000000001" class="aktif">Sangat kecil<small>selisih 0,000000001</small></button>
+          <button type="button" data-delta="0.000001">Kecil<small>selisih 0,000001</small></button>
+          <button type="button" data-delta="0.001">Sedang<small>selisih 0,001</small></button>
+          <button type="button" data-delta="0.1">Besar<small>selisih 0,1</small></button>
+        </div>
+
+        <div class="baris-label">Mode gambar</div>
+        <div class="mode" id="modeBar">
+          <button type="button" data-mode="kupu" class="aktif">🦋 Kupu-Kupu<br /><small style="font-weight:500;color:var(--muted)">lintasan Lorenz klasik</small></button>
+          <button type="button" data-mode="cuaca">🌦️ Cuaca<br /><small style="font-weight:500;color:var(--muted)">dua titik di peta awan</small></button>
+          <button type="button" data-mode="pendulum">🎯 Pendulum Ganda<br /><small style="font-weight:500;color:var(--muted)">dua bandul, beda seujung rambut</small></button>
+        </div>
+
+        <div class="baris-label">Kecepatan simulasi</div>
+        <div class="kecepatan">
+          <input type="range" id="sliderCepat" min="0.5" max="4" step="0.5" value="1" aria-label="Kecepatan simulasi" />
+          <output id="outCepat" for="sliderCepat">1×</output>
+        </div>
+
+        <div class="aksi">
+          <button type="button" class="btn-main" id="btnJalan">⏸ Jeda</button>
+          <button type="button" class="btn-sek" id="btnUlang">↺ Ulangi</button>
+          <button type="button" class="btn-sek" id="btnAcak">🎲 Acak Angka</button>
+        </div>
+      </section>
+
+      <!-- Penjelasan -->
+      <section class="jelas">
+        <div class="kartu lebar">
+          <h3>Cara mainnya</h3>
+          <ol class="langkah">
+            <li><span><strong>Tekan preset “Sangat kecil”</strong> lalu perhatikan: dua titik jalan bareng cukup lama, seolah ramalannya sama persis.</span></li>
+            <li><span><strong>Lihat panel selisih.</strong> Angkanya merangkak naik diam-diam, lalu meledak — di situlah dua ramalan resmi berpisah.</span></li>
+            <li><span><strong>Coba preset “Besar” (0,1)</strong> dan bandingkan: perpisahannya datang jauh lebih cepat. Makin besar selisih awal, makin cepat ramalan bubar.</span></li>
+            <li><span><strong>Ganti mode ke Cuaca atau Pendulum Ganda</strong> — kejadiannya sama, cuma gambarnya beda: sebab kecil, akibat besar.</span></li>
+          </ol>
+        </div>
+        <div class="kartu">
+          <h3>Kenapa bisa begitu?</h3>
+          <p>Ini <strong>model Lorenz</strong>, dibuat ahli cuaca <strong>Edward Lorenz tahun 1963</strong>. Ia menemukan ramalan cuacanya berubah total hanya karena satu angka dibulatkan — dari 0,506127 menjadi 0,506.</p>
+          <p>Sistem yang rumit seperti cuaca <strong>membesarkan selisih kecil terus-menerus</strong>, seperti bola salju. Beda <span class="mono">0,000000001</span> — satu digit di tempat kesembilan — lama-lama cukup untuk membuat satu ramalan bilang hujan dan ramalan lain bilang cerah.</p>
+        </div>
+        <div class="kartu">
+          <h3>Itulah efek kupu-kupu</h3>
+          <p>Bunyi populernya: <strong>“Kepakan sayap kupu-kupu di Brasil bisa memicu tornado di Texas.”</strong> Bukan berarti satu kepakan benar-benar menciptakan badai — maksudnya, di sistem yang kacau, perubahan sangat kecil di awal bisa beranak menjadi akibat yang sangat besar.</p>
+          <p>Itu juga sebabnya ramalan cuaca akurat untuk beberapa hari, tapi makin jauh makin meleset: alat ukur tidak pernah bisa sempurna, dan kesalahan sekecil apa pun membesar seiring waktu.</p>
+        </div>
+      </section>
+
+      <footer>
+        Simulasi memakai integrasi Runge-Kutta 4 (dt = 0,005) dengan parameter klasik Lorenz: σ = 10, ρ = 28, β = 8/3.
+        Mode pendulum memakai fisika bandul ganda dengan selisih sudut awal yang sama kecilnya.
+      </footer>
+    </div>
+
+    <script>
+      (function(){
+        'use strict';
+        // ===== Konstanta Lorenz =====
+        var SIGMA = 10, RHO = 28, BETA = 8/3, DT = 0.005;
+        var JEJAK_MAKS = 1400;
+
+        // ===== Elemen =====
+        var cv = document.getElementById('utama');
+        var ctx = cv.getContext('2d');
+        var gv = document.getElementById('grafik');
+        var gtx = gv.getContext('2d');
+        var elWaktu = document.getElementById('nilaiWaktu');
+        var elSelisih = document.getElementById('nilaiSelisih');
+        var elStatus = document.getElementById('nilaiStatus');
+        var elKetStatus = document.getElementById('ketStatus');
+        var inputA = document.getElementById('inputA');
+        var inputB = document.getElementById('inputB');
+        var ketA = document.getElementById('ketA');
+        var ketB = document.getElementById('ketB');
+        var galat = document.getElementById('galat');
+        var btnJalan = document.getElementById('btnJalan');
+        var chipMode = document.getElementById('chipMode');
+        var cuacaLabel = document.getElementById('cuacaLabel');
+        var cuacaA = document.getElementById('cuacaA');
+        var cuacaB = document.getElementById('cuacaB');
+        var slider = document.getElementById('sliderCepat');
+        var outCepat = document.getElementById('outCepat');
+
+        // ===== Keadaan =====
+        var mode = 'kupu';
+        var jalan = true;
+        var kecepatan = 1;
+        var waktu = 0;
+        var A = null, B = null;            // keadaan Lorenz {x,y,z}
+        var jejakA = [], jejakB = [];      // jejak Lorenz
+        var riwayatSelisih = [];           // untuk grafik log
+        var hitungSampel = 0;
+        // Pendulum ganda: {t1,w1,t2,w2}
+        var P1 = null, P2 = null;
+        var jejakP1 = [], jejakP2 = [];
+        var awan = [];
+        (function buatAwan(){
+          var biji = [0.12,0.30,0.55,0.78,0.22,0.66,0.88,0.45];
+          for (var i=0;i<8;i++){
+            awan.push({ x:biji[i], y:0.14+ (i%4)*0.22, r:26+((i*37)%34), geser:(i%3-1)*0.006 });
+          }
+        })();
+
+        // ===== Util angka =====
+        function parseAngka(s){
+          if (typeof s !== 'string') return NaN;
+          s = s.trim().replace(/\s+/g,'').replace(',', '.');
+          if (s === '') return NaN;
+          var v = Number(s);
+          return isFinite(v) ? v : NaN;
+        }
+        function keDatar(v){
+          // tampilkan sebagai desimal polos tanpa notasi e, maks 12 angka di belakang koma
+          if (v === 0) return '0.000000000';
+          var s = v.toFixed(12);
+          return s;
+        }
+        function bacaIlmiah(v){
+          if (v === 0) return 'dibaca: 0';
+          var av = Math.abs(v);
+          if (av >= 0.001 && av < 10000) return 'dibaca: ' + String(v).replace('.', ',');
+          var e = Math.floor(Math.log10(av));
+          var m = v / Math.pow(10, e);
+          var sup = String(e).replace(/-/g,'⁻').replace(/0/g,'⁰').replace(/1/g,'¹').replace(/2/g,'²').replace(/3/g,'³').replace(/4/g,'⁴').replace(/5/g,'⁵').replace(/6/g,'⁶').replace(/7/g,'⁷').replace(/8/g,'⁸').replace(/9/g,'⁹');
+          return 'dibaca: ' + m.toFixed(1).replace('.', ',') + ' × 10' + sup;
+        }
+        function formatSelisih(d){
+          if (d === 0) return '0';
+          if (d < 0.001){
+            var e = Math.floor(Math.log10(d));
+            var m = d / Math.pow(10, e);
+            return m.toFixed(2).replace('.', ',') + 'e' + e;
+          }
+          if (d < 10) return d.toFixed(4).replace('.', ',');
+          if (d < 100) return d.toFixed(2).replace('.', ',');
+          return d.toFixed(1).replace('.', ',');
+        }
+        function formatWaktu(t){ return t.toFixed(2).replace('.', ','); }
+
+        // ===== Lorenz RK4 =====
+        function turunan(s){
+          return {
+            x: SIGMA * (s.y - s.x),
+            y: s.x * (RHO - s.z) - s.y,
+            z: s.x * s.y - BETA * s.z
+          };
+        }
+        function langkahRK4(s){
+          var k1 = turunan(s);
+          var s2 = { x:s.x + k1.x*DT/2, y:s.y + k1.y*DT/2, z:s.z + k1.z*DT/2 };
+          var k2 = turunan(s2);
+          var s3 = { x:s.x + k2.x*DT/2, y:s.y + k2.y*DT/2, z:s.z + k2.z*DT/2 };
+          var k3 = turunan(s3);
+          var s4 = { x:s.x + k3.x*DT, y:s.y + k3.y*DT, z:s.z + k3.z*DT };
+          var k4 = turunan(s4);
+          s.x += (k1.x + 2*k2.x + 2*k3.x + k4.x) * DT / 6;
+          s.y += (k1.y + 2*k2.y + 2*k3.y + k4.y) * DT / 6;
+          s.z += (k1.z + 2*k2.z + 2*k3.z + k4.z) * DT / 6;
+        }
+        function selisihLorenz(){
+          var dx = A.x - B.x, dy = A.y - B.y, dz = A.z - B.z;
+          return Math.sqrt(dx*dx + dy*dy + dz*dz);
+        }
+
+        // ===== Pendulum ganda =====
+        var GRAV = 9.81, L1 = 1, L2 = 1, M1 = 10, M2 = 10, DTP = 0.008;
+        function langkahPendulum(p){
+          var t1=p.t1, w1=p.w1, t2=p.t2, w2=p.w2;
+          var den = 2*M1 + M2 - M2*Math.cos(2*t1 - 2*t2);
+          var a1 = (-GRAV*(2*M1+M2)*Math.sin(t1) - M2*GRAV*Math.sin(t1-2*t2)
+                    - 2*Math.sin(t1-t2)*M2*(w2*w2*L2 + w1*w1*L1*Math.cos(t1-t2))) / (L1*den);
+          var a2 = (2*Math.sin(t1-t2)*(w1*w1*L1*(M1+M2) + GRAV*(M1+M2)*Math.cos(t1)
+                    + w2*w2*L2*M2*Math.cos(t1-t2))) / (L2*den);
+          p.w1 += a1*DTP; p.w2 += a2*DTP;
+          p.t1 += p.w1*DTP; p.t2 += p.w2*DTP;
+        }
+        function ujungPendulum(p, cx, cy, skala){
+          var x1 = cx + Math.sin(p.t1)*L1*skala;
+          var y1 = cy + Math.cos(p.t1)*L1*skala;
+          var x2 = x1 + Math.sin(p.t2)*L2*skala;
+          var y2 = y1 + Math.cos(p.t2)*L2*skala;
+          return { x1:x1, y1:y1, x2:x2, y2:y2 };
+        }
+
+        // ===== Reset =====
+        function reset(){
+          var va = parseAngka(inputA.value);
+          var vb = parseAngka(inputB.value);
+          if (!isFinite(va) || !isFinite(vb)){
+            galat.classList.add('tampil');
+            return false;
+          }
+          galat.classList.remove('tampil');
+          ketA.textContent = bacaIlmiah(va);
+          ketB.textContent = bacaIlmiah(vb);
+          A = { x: va, y: 1, z: 1 };
+          B = { x: vb, y: 1, z: 1 };
+          jejakA = []; jejakB = [];
+          riwayatSelisih = [];
+          waktu = 0; hitungSampel = 0;
+          // Pendulum: sudut awal sama, digeser sebesar angka pengguna (diskalakan wajar)
+          var geserA = Math.max(-0.6, Math.min(0.6, va));
+          var geserB = Math.max(-0.6, Math.min(0.6, vb));
+          // bila angka sangat kecil, pakai selisihnya langsung sbg geseran relatif dari basis
+          var basis = 2.15;
+          P1 = { t1: basis + geserA, w1: 0, t2: 2.75 + geserA*0.5, w2: 0 };
+          P2 = { t1: basis + geserB, w1: 0, t2: 2.75 + geserB*0.5, w2: 0 };
+          jejakP1 = []; jejakP2 = [];
+          return true;
+        }
+
+        // ===== Ukuran canvas =====
+        function sesuaikanCanvas(){
+          var rasio = window.devicePixelRatio || 1;
+          var lebar = cv.clientWidth;
+          if (!lebar) return;
+          var tinggi = Math.round(lebar * 0.795);
+          cv.width = Math.round(lebar * rasio);
+          cv.height = Math.round(tinggi * rasio);
+          cv.style.height = tinggi + 'px';
+          ctx.setTransform(rasio, 0, 0, rasio, 0, 0);
+          var gl = gv.clientWidth;
+          if (gl){
+            gv.width = Math.round(gl * rasio);
+            gv.height = Math.round(96 * rasio);
+            gtx.setTransform(rasio, 0, 0, rasio, 0, 0);
+          }
+        }
+        window.addEventListener('resize', sesuaikanCanvas);
+
+        // ===== Gambar: Kupu-kupu (X-Z) =====
+        function proyeksiKupu(s, W, H){
+          return {
+            x: W/2 + s.x * (W/46),
+            y: H - 26 - s.z * ((H-70)/52)
+          };
+        }
+        function gambarJejak(jejak, proyeksi, W, H, warna, glow){
+          if (jejak.length < 2) return;
+          ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+          var langkahSeg = Math.max(1, Math.floor(jejak.length/220));
+          for (var i=1;i<jejak.length;i+=langkahSeg){
+            var p0 = proyeksi(jejak[i-1], W, H);
+            var p1 = proyeksi(jejak[i], W, H);
+            var alfa = 0.06 + 0.55 * (i/jejak.length);
+            ctx.strokeStyle = warna;
+            ctx.globalAlpha = alfa;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        }
+        function gambarKepala(p, warna, glow, label){
+          ctx.save();
+          ctx.shadowColor = glow; ctx.shadowBlur = 22;
+          ctx.fillStyle = warna;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI*2); ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#05050f';
+          ctx.font = '800 11px Archivo, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(label, p.x, p.y + 0.5);
+          ctx.restore();
+          ctx.strokeStyle = warna; ctx.globalAlpha = .5; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, Math.PI*2); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        function gambarKupu(W, H){
+          // latar panggung
+          var g = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, W*0.75);
+          g.addColorStop(0, '#101034'); g.addColorStop(1, '#06061a');
+          ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+          // kisi samar
+          ctx.strokeStyle = 'rgba(120,120,220,0.10)'; ctx.lineWidth = 1;
+          for (var gx=0; gx<=W; gx+=52){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+          for (var gy=0; gy<=H; gy+=52){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+          // garis tengah sayap
+          ctx.strokeStyle = 'rgba(165,180,252,0.25)'; ctx.setLineDash([5,7]);
+          ctx.beginPath(); ctx.moveTo(W/2, 14); ctx.lineTo(W/2, H-14); ctx.stroke();
+          ctx.setLineDash([]);
+          gambarJejak(jejakB, proyeksiKupu, W, H, '#fde047');
+          gambarJejak(jejakA, proyeksiKupu, W, H, '#38bdf8');
+          gambarKepala(proyeksiKupu(B, W, H), '#fde047', '#eab308', 'B');
+          gambarKepala(proyeksiKupu(A, W, H), '#38bdf8', '#0ea5e9', 'A');
+        }
+
+        // ===== Gambar: Cuaca (peta awan sederhana, X-Y) =====
+        function proyeksiCuaca(s, W, H){
+          return {
+            x: W/2 + s.x * (W/52),
+            y: H/2 - s.y * (H/64)
+          };
+        }
+        function gambarCuaca(W, H){
+          var g = ctx.createLinearGradient(0,0,0,H);
+          g.addColorStop(0, '#0b2a52'); g.addColorStop(0.55, '#0a1e40'); g.addColorStop(1, '#071630');
+          ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+          // garis lintang/bujur
+          ctx.strokeStyle = 'rgba(147,197,253,0.14)'; ctx.lineWidth = 1;
+          for (var gx=0; gx<=W; gx+=64){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+          for (var gy=0; gy<=H; gy+=64){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+          // daratan sederhana (pulau abstrak)
+          ctx.fillStyle = 'rgba(52,211,153,0.16)';
+          ctx.strokeStyle = 'rgba(52,211,153,0.4)'; ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(W*0.08, H*0.72);
+          ctx.bezierCurveTo(W*0.22, H*0.55, W*0.30, H*0.78, W*0.46, H*0.70);
+          ctx.bezierCurveTo(W*0.60, H*0.63, W*0.66, H*0.82, W*0.84, H*0.74);
+          ctx.bezierCurveTo(W*0.92, H*0.70, W*0.90, H*0.92, W*0.78, H*0.94);
+          ctx.lineTo(W*0.16, H*0.94);
+          ctx.bezierCurveTo(W*0.06, H*0.88, W*0.03, H*0.80, W*0.08, H*0.72);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          // awan-awan
+          for (var i=0;i<awan.length;i++){
+            var aw = awan[i];
+            var ax = ((aw.x + waktu*aw.geser) % 1.15) * W - W*0.07;
+            var ay = aw.y * H;
+            ctx.fillStyle = 'rgba(226,232,240,0.13)';
+            ctx.beginPath();
+            ctx.ellipse(ax, ay, aw.r*1.7, aw.r*0.62, 0, 0, Math.PI*2);
+            ctx.ellipse(ax - aw.r*0.8, ay + 4, aw.r*1.05, aw.r*0.48, 0, 0, Math.PI*2);
+            ctx.ellipse(ax + aw.r*0.85, ay + 3, aw.r*1.1, aw.r*0.5, 0, 0, Math.PI*2);
+            ctx.fill();
+          }
+          // matahari kecil pojok
+          ctx.save();
+          ctx.shadowColor = '#facc15'; ctx.shadowBlur = 26;
+          ctx.fillStyle = '#fde68a';
+          ctx.beginPath(); ctx.arc(W-52, 52, 19, 0, Math.PI*2); ctx.fill();
+          ctx.restore();
+          gambarJejak(jejakB, proyeksiCuaca, W, H, '#fde047');
+          gambarJejak(jejakA, proyeksiCuaca, W, H, '#38bdf8');
+          gambarKepala(proyeksiCuaca(B, W, H), '#fde047', '#eab308', 'B');
+          gambarKepala(proyeksiCuaca(A, W, H), '#38bdf8', '#0ea5e9', 'A');
+          // label cuaca mengikuti posisi: sayap kanan (x>0) = cerah, sayap kiri = hujan
+          cuacaA.textContent = 'A: ' + (A.x > 0 ? '☀️ Cerah' : '🌧️ Hujan');
+          cuacaB.textContent = 'B: ' + (B.x > 0 ? '☀️ Cerah' : '🌧️ Hujan');
+        }
+
+        // ===== Gambar: Pendulum ganda =====
+        function gambarPendulum(W, H){
+          var g = ctx.createRadialGradient(W/2, H*0.3, 40, W/2, H/2, W*0.8);
+          g.addColorStop(0, '#12123a'); g.addColorStop(1, '#06061a');
+          ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+          var cx = W/2, cy = H*0.16, skala = Math.min(W, H) * 0.21;
+          var u1 = ujungPendulum(P1, cx, cy, skala);
+          var u2 = ujungPendulum(P2, cx, cy, skala);
+          // jejak ujung
+          function gambarJejakP(jejak, warna){
+            if (jejak.length < 2) return;
+            ctx.lineJoin='round'; ctx.lineCap='round';
+            for (var i=1;i<jejak.length;i++){
+              ctx.strokeStyle = warna;
+              ctx.globalAlpha = 0.05 + 0.5*(i/jejak.length);
+              ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.moveTo(jejak[i-1].x, jejak[i-1].y); ctx.lineTo(jejak[i].x, jejak[i].y); ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+          }
+          gambarJejakP(jejakP2, '#fde047');
+          gambarJejakP(jejakP1, '#38bdf8');
+          // tumpuan
+          ctx.fillStyle = '#a5b4fc';
+          ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = 'rgba(165,180,252,0.5)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(cx-34, cy); ctx.lineTo(cx+34, cy); ctx.stroke();
+          function gambarBandul(u, warna, glow, label){
+            ctx.strokeStyle = warna; ctx.lineWidth = 3.5; ctx.globalAlpha = .9;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(u.x1, u.y1); ctx.lineTo(u.x2, u.y2); ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = warna;
+            ctx.beginPath(); ctx.arc(u.x1, u.y1, 8, 0, Math.PI*2); ctx.fill();
+            ctx.save();
+            ctx.shadowColor = glow; ctx.shadowBlur = 20;
+            ctx.fillStyle = warna;
+            ctx.beginPath(); ctx.arc(u.x2, u.y2, 13, 0, Math.PI*2); ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#05050f';
+            ctx.font = '800 12px Archivo, sans-serif';
+            ctx.textAlign='center'; ctx.textBaseline='middle';
+            ctx.fillText(label, u.x2, u.y2 + 0.5);
+          }
+          gambarBandul(u2, '#fde047', '#eab308', 'B');
+          gambarBandul(u1, '#38bdf8', '#0ea5e9', 'A');
+        }
+
+        // ===== Grafik selisih log =====
+        function gambarGrafik(){
+          var W = gv.clientWidth, H = 96;
+          if (!W) return;
+          gtx.clearRect(0,0,W,H);
+          gtx.fillStyle = '#08081e'; gtx.fillRect(0,0,W,H);
+          // garis acuan log: -9, -6, -3, 0, 1
+          var acuan = [-9,-6,-3,0,1];
+          gtx.font = '700 9px JetBrains Mono, monospace';
+          for (var i=0;i<acuan.length;i++){
+            var v = acuan[i];
+            var y = H - 8 - ((v + 10) / 12) * (H - 18);
+            gtx.strokeStyle = v===0 ? 'rgba(251,113,133,0.55)' : 'rgba(120,120,220,0.16)';
+            gtx.lineWidth = 1;
+            gtx.beginPath(); gtx.moveTo(30, y); gtx.lineTo(W-6, y); gtx.stroke();
+            gtx.fillStyle = 'rgba(165,165,214,0.85)';
+            gtx.textAlign = 'left'; gtx.textBaseline = 'middle';
+            gtx.fillText('1e' + v, 2, y);
+          }
+          if (riwayatSelisih.length < 2) return;
+          var maks = 420;
+          var data = riwayatSelisih.slice(-maks);
+          gtx.strokeStyle = '#f472b6'; gtx.lineWidth = 2; gtx.lineJoin='round';
+          gtx.shadowColor = 'rgba(244,114,182,0.6)'; gtx.shadowBlur = 6;
+          gtx.beginPath();
+          for (var j=0;j<data.length;j++){
+            var x = 30 + (j/(maks-1)) * (W-38);
+            var lv = Math.log10(Math.max(data[j], 1e-12));
+            lv = Math.max(-10, Math.min(2, lv));
+            var yy = H - 8 - ((lv + 10) / 12) * (H - 18);
+            if (j===0) gtx.moveTo(x, yy); else gtx.lineTo(x, yy);
+          }
+          gtx.stroke();
+          gtx.shadowBlur = 0;
+        }
+
+        // ===== Panel angka =====
+        var statusTerakhir = '';
+        function perbaruiPanel(d){
+          elWaktu.textContent = formatWaktu(waktu);
+          elSelisih.textContent = formatSelisih(d);
+          var st, ket, kelas;
+          if (d < 0.05){
+            st = 'Masih sama'; kelas = 'nilai status-sama';
+            ket = 'Dua garis masih menempel — selisihnya belum kelihatan.';
+          } else if (d < 1.5){
+            st = 'Mulai berpisah'; kelas = 'nilai status-pisah';
+            ket = 'Selisihnya membesar. Dua ramalan mulai tidak sepakat.';
+          } else {
+            st = 'Sudah beda total'; kelas = 'nilai status-beda';
+            ket = 'Dua ramalan sudah di tempat berbeda — padahal awalnya hampir sama persis.';
+          }
+          if (st !== statusTerakhir){
+            statusTerakhir = st;
+            elStatus.textContent = st;
+            elStatus.className = kelas;
+            elKetStatus.textContent = ket;
+          }
+        }
+
+        // ===== Loop utama =====
+        var frame = 0;
+        function putar(){
+          requestAnimationFrame(putar);
+          var W = cv.clientWidth, H = cv.clientHeight;
+          if (!W || !A) return;
+          if (jalan){
+            var langkah = Math.round(8 * kecepatan);
+            for (var i=0;i<langkah;i++){
+              langkahRK4(A); langkahRK4(B);
+              waktu += DT;
+              jejakA.push({ x:A.x, y:A.y, z:A.z });
+              jejakB.push({ x:B.x, y:B.y, z:B.z });
+              if (jejakA.length > JEJAK_MAKS){ jejakA.shift(); jejakB.shift(); }
+              // pendulum ikut jalan (sub-langkah lebih halus)
+              for (var k=0;k<3;k++){ langkahPendulum(P1); langkahPendulum(P2); }
+            }
+            var cx = W/2, cy = H*0.16, skala = Math.min(W,H)*0.21;
+            var u1 = ujungPendulum(P1, cx, cy, skala);
+            var u2 = ujungPendulum(P2, cx, cy, skala);
+            jejakP1.push({ x:u1.x2, y:u1.y2 });
+            jejakP2.push({ x:u2.x2, y:u2.y2 });
+            if (jejakP1.length > 500){ jejakP1.shift(); jejakP2.shift(); }
+            // sampel selisih untuk grafik
+            hitungSampel++;
+            if (hitungSampel % 3 === 0){
+              riwayatSelisih.push(selisihSaatIni(u1, u2));
+              if (riwayatSelisih.length > 900) riwayatSelisih.shift();
+            }
+          }
+          // gambar sesuai mode
+          if (mode === 'kupu') gambarKupu(W, H);
+          else if (mode === 'cuaca') gambarCuaca(W, H);
+          else gambarPendulum(W, H);
+          // panel diperbarui tiap beberapa frame agar angka terbaca
+          frame++;
+          if (frame % 4 === 0){
+            var cx2 = W/2, cy2 = H*0.16, sk2 = Math.min(W,H)*0.21;
+            perbaruiPanel(selisihSaatIni(ujungPendulum(P1,cx2,cy2,sk2), ujungPendulum(P2,cx2,cy2,sk2)));
+            gambarGrafik();
+          }
+        }
+        function selisihSaatIni(u1, u2){
+          if (mode === 'pendulum'){
+            // selisih dalam satuan panjang bandul (0..4)
+            var dx = (u1.x2 - u2.x2), dy = (u1.y2 - u2.y2);
+            var skala = Math.min(cv.clientWidth, cv.clientHeight) * 0.21 || 1;
+            return Math.sqrt(dx*dx + dy*dy) / skala;
+          }
+          return selisihLorenz();
+        }
+
+        // ===== Kontrol =====
+        function tandaiPresetAktif(deltaDipilih){
+          var btns = document.querySelectorAll('#presetBar button');
+          for (var i=0;i<btns.length;i++){
+            btns[i].classList.toggle('aktif', btns[i].getAttribute('data-delta') === deltaDipilih);
+          }
+        }
+        document.getElementById('presetBar').addEventListener('click', function(ev){
+          var btn = ev.target.closest('button');
+          if (!btn) return;
+          var va = parseAngka(inputA.value);
+          if (!isFinite(va)){ galat.classList.add('tampil'); return; }
+          var delta = parseFloat(btn.getAttribute('data-delta'));
+          inputB.value = keDatar(va - delta);
+          tandaiPresetAktif(btn.getAttribute('data-delta'));
+          if (reset() && !jalan) toggleJalan(true);
+        });
+        document.getElementById('modeBar').addEventListener('click', function(ev){
+          var btn = ev.target.closest('button');
+          if (!btn) return;
+          mode = btn.getAttribute('data-mode');
+          var btns = document.querySelectorAll('#modeBar button');
+          for (var i=0;i<btns.length;i++) btns[i].classList.toggle('aktif', btns[i] === btn);
+          chipMode.textContent = mode === 'kupu' ? 'MODE KUPU-KUPU' : (mode === 'cuaca' ? 'MODE CUACA' : 'MODE PENDULUM GANDA');
+          cuacaLabel.classList.toggle('tampil', mode === 'cuaca');
+          riwayatSelisih = [];
+        });
+        function toggleJalan(paksaJalan){
+          jalan = paksaJalan === true ? true : !jalan;
+          btnJalan.textContent = jalan ? '⏸ Jeda' : '▶ Jalankan';
+          btnJalan.classList.toggle('jeda', !jalan);
+        }
+        btnJalan.addEventListener('click', function(){ toggleJalan(); });
+        document.getElementById('btnUlang').addEventListener('click', function(){
+          if (reset() && !jalan) toggleJalan(true);
+        });
+        document.getElementById('btnAcak').addEventListener('click', function(){
+          var pangkat = 6 + Math.floor(Math.random()*4); // 1e-6 .. 1e-9 selisih
+          var delta = Math.pow(10, -pangkat);
+          var va = Math.random() * 0.01;
+          inputA.value = keDatar(va);
+          inputB.value = keDatar(va - delta);
+          tandaiPresetAktif('');
+          if (reset() && !jalan) toggleJalan(true);
+        });
+        function saatInputBerubah(){
+          tandaiPresetAktif('');
+          reset();
+        }
+        inputA.addEventListener('change', saatInputBerubah);
+        inputB.addEventListener('change', saatInputBerubah);
+        slider.addEventListener('input', function(){
+          kecepatan = parseFloat(slider.value);
+          outCepat.textContent = String(kecepatan).replace('.', ',') + '×';
+        });
+
+        // ===== Mulai: langsung bergerak sejak detik pertama =====
+        sesuaikanCanvas();
+        reset();
+        requestAnimationFrame(function(){ sesuaikanCanvas(); });
+        putar();
+      })();
+    </script>
+  </body>
+</html>
