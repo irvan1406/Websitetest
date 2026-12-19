@@ -9,131 +9,123 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&family=JetBrains+Mono:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <style>
+  :root{--glass:rgba(8,17,30,.72);--glass2:rgba(8,17,30,.6);--line:rgba(255,255,255,.13);--txt:#eef3ff;--dim:#9db1d4;--acc:#f6b73c;--red:#e8402f;--r:14px}
   html,body{height:100%}
-  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#0e1a26;color:#eef3ff;overflow:hidden;height:100dvh}
-  button{font-family:inherit;cursor:pointer}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#0e1a26;color:var(--txt);overflow:hidden;height:100dvh;-webkit-tap-highlight-color:transparent}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  button svg{display:block}
   .mono{font-family:"JetBrains Mono",monospace}
+  .ic{width:15px;height:15px;flex:none}
   #gl{position:fixed;inset:0}
   #gl canvas{display:block;touch-action:none}
   .err{position:fixed;inset:auto 10px 10px 10px;background:#7a1610;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;z-index:99;display:none}
 
-  /* logo */
-  .logo{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:10;display:flex;align-items:center;gap:8px;pointer-events:none}
-  .logo .mark{width:34px;height:34px;border-radius:9px;background:#e8402f;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 4px 14px rgba(10,20,40,.35)}
-  .logo b{font-size:17px;letter-spacing:.03em;color:#fff;text-shadow:0 2px 10px rgba(10,25,45,.55);line-height:1}
-  .logo small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#dceaff;text-shadow:0 1px 6px rgba(10,25,45,.6);margin-top:2px}
+  /* logo: one small glass pill */
+  .logo{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:12;display:flex;align-items:center;gap:7px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;pointer-events:none}
+  .logo .mark{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+  .logo b{font-size:14px;letter-spacing:.06em;color:#fff;line-height:1}
+  .logo small{display:block;font-size:8px;font-weight:800;letter-spacing:.18em;color:var(--dim);margin-top:2px}
 
-  /* info panel top-right */
-  .info{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:10;background:rgba(10,20,36,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 11px;font-size:11.5px;line-height:1.5;min-width:138px;color:#dbe7ff}
-  .info .row{display:flex;justify-content:space-between;gap:12px}
-  .info .row span{color:#93a9cf;font-weight:700}
+  /* stats: one compact glass card */
+  .info{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:12;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r);padding:8px 11px;font-size:11px;line-height:1.45;width:150px;color:#dbe7ff}
+  .info .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .info .row span{color:var(--dim);font-weight:700;display:flex;align-items:center;gap:5px}
+  .info .row span svg{width:13px;height:13px;stroke:var(--dim)}
   .info .row b{font-weight:800;color:#fff}
-  .info .row b.red{color:#ff7a6b}.info .row b.amber{color:#ffc44d}
-  .info .bar{height:5px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:6px;overflow:hidden}
-  .info .bar i{display:block;height:100%;width:0%;background:#ff5a3c;transition:width .5s}
+  .info .row b.red{color:#ff8a7a}.info .row b.amber{color:var(--acc)}
+  .info .bar{height:4px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:6px;overflow:hidden}
+  .info .bar i{display:block;height:100%;width:0%;background:var(--red);transition:width .5s}
 
-  /* mode toggle + hint */
-  .modes{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:10;display:flex;background:rgba(10,20,36,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px;gap:3px}
-  .modes button{border:0;background:transparent;color:#aebfe0;font-weight:800;font-size:12px;padding:7px 13px;border-radius:999px;min-height:32px}
-  .modes button.active{background:#fff;color:#12203a}
-  .hint{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9;background:rgba(10,20,36,.62);color:#eaf1ff;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
-  .hint b{color:#ffd166}
+  /* landmark shortcuts: ONE slim horizontal scroll row */
+  .lmbar{position:fixed;top:calc(110px + env(safe-area-inset-top,0px));left:0;right:0;z-index:11;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px 12px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lmbar::-webkit-scrollbar{display:none}
+  .lmbar button{flex:none;border:1px solid var(--line);background:var(--glass2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#dbe7ff;font-weight:700;font-size:11px;padding:6px 11px;border-radius:999px;min-height:28px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+  .lmbar button svg{width:12px;height:12px;stroke:var(--dim)}
+  .lmbar button.active{background:var(--acc);color:#241a05;border-color:var(--acc)}
+  .lmbar button.active svg{stroke:#241a05}
+  .lmbar button:active{transform:scale(.95)}
 
-  /* 3D labels */
+  /* time-of-day: icon-only segmented control */
+  .tod{position:fixed;right:12px;top:calc(196px + env(safe-area-inset-top,0px));z-index:11;display:flex;gap:2px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .tod button{border:0;background:transparent;color:var(--dim);width:34px;height:26px;border-radius:999px;display:grid;place-items:center;padding:0}
+  .tod button svg{width:15px;height:15px}
+  .tod button.active{background:var(--acc);color:#241a05}
+
+  .hint{position:fixed;top:calc(148px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9;background:rgba(8,17,30,.5);backdrop-filter:blur(8px);color:#eaf1ff;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:600;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  .hint b{color:var(--acc)}
+
+  /* 3D labels: small glass pills */
   #labels{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
-  .lbl{position:absolute;transform:translate(-50%,-100%);background:rgba(9,18,34,.82);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
-  .lbl::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:5px solid transparent;border-top-color:rgba(9,18,34,.82);border-bottom:0}
-  .lbl.area{background:transparent;color:rgba(255,255,255,.92);font-size:15px;letter-spacing:.34em;font-weight:900;text-shadow:0 2px 12px rgba(10,30,55,.65);padding:0}
+  .lbl{position:absolute;transform:translate(-50%,-100%);background:rgba(8,17,30,.78);backdrop-filter:blur(6px);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.14)}
+  .lbl::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);border:4px solid transparent;border-top-color:rgba(8,17,30,.78);border-bottom:0}
+  .lbl.area{background:transparent;border:0;color:rgba(255,255,255,.92);font-size:14px;letter-spacing:.34em;font-weight:900;text-shadow:0 2px 12px rgba(10,30,55,.65);padding:0}
   .lbl.area::after{display:none}
   .lbl.sea{color:#dff3ff}
+  .lbl[data-lm]{pointer-events:auto;cursor:pointer}
 
-  /* disaster panel bottom-left */
-  .panel{position:fixed;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:10;background:rgba(10,20,36,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px;width:172px;color:#eef3ff}
-  .panel h3{margin:0 0 8px;font-size:10.5px;letter-spacing:.16em;color:#93a9cf;font-weight:900;display:flex;justify-content:space-between}
-  .panel h3 output{color:#ffc44d;letter-spacing:0}
-  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .dis{border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#eef3ff;border-radius:11px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800;font-size:11px;min-height:52px}
-  .dis svg{width:21px;height:21px}
-  .dis.active{border-color:var(--c);background:rgba(255,255,255,.14);box-shadow:0 0 0 1.5px var(--c) inset}
-  .dis.wide{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:40px}
-  .sizes{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px;gap:3px;margin-top:8px}
-  .sizes button{flex:1;border:0;background:transparent;color:#aebfe0;font-weight:800;font-size:11px;padding:5px 2px;border-radius:999px;min-height:28px}
-  .sizes button.active{background:#ffc44d;color:#23180a}
-  .prow{display:flex;gap:6px;margin-top:8px}
-  .pbtn{flex:1;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#eef3ff;border-radius:10px;padding:7px 4px;font-weight:800;font-size:11.5px;min-height:36px}
-  .pbtn.primary{background:#e8402f;border-color:#e8402f;color:#fff}
+  /* disaster dock: slim modern bar at the bottom */
+  .panel{position:fixed;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:12;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:9px 10px 10px;width:308px;color:var(--txt)}
+  .panel h3{margin:0 0 7px;font-size:9.5px;letter-spacing:.18em;color:var(--dim);font-weight:800;display:flex;align-items:center;gap:6px}
+  .panel h3 output{color:var(--acc);letter-spacing:.02em;font-size:10.5px}
+  #foldBtn{margin-left:auto;width:22px;height:22px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center;padding:0}
+  #foldBtn svg{width:12px;height:12px;transition:transform .2s}
+  .panel.fold #foldBtn svg{transform:rotate(180deg)}
+  .panel.fold .pbody{display:none}
+  .panel.fold{width:auto}
+  .dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .dis{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);border-radius:11px;padding:6px 1px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700;font-size:9.5px;min-height:46px}
+  .dis svg{width:19px;height:19px;stroke:var(--dim);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .dis.active{border-color:var(--acc);background:rgba(246,183,60,.14);color:#fff}
+  .dis.active svg{stroke:var(--acc)}
+  .dis.wide{grid-column:auto;flex-direction:column;min-height:46px}
+  .ctlrow{display:flex;gap:5px;margin-top:6px;align-items:stretch}
+  .sizes{display:flex;flex:1.25;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+  .sizes button{flex:1;border:0;background:transparent;color:var(--dim);font-weight:700;font-size:10.5px;padding:4px 2px;border-radius:999px;min-height:26px}
+  .sizes button.active{background:var(--acc);color:#241a05}
+  .pbtn{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);border-radius:999px;padding:5px 6px;font-weight:700;font-size:11px;min-height:30px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .pbtn svg{width:14px;height:14px}
+  .pbtn.primary{background:var(--red);border-color:var(--red);color:#fff}
   .pbtn:active{transform:scale(.96)}
 
-  /* minimap bottom-right */
-  .mini{display:flex;flex-direction:column;align-items:flex-end;position:fixed;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:10;text-align:right}
-  .mini canvas{width:132px;height:104px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(5,15,30,.4);display:block}
-  .credit{max-width:150px;text-align:right;font-size:9.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 5px rgba(5,20,40,.8);margin-top:4px;font-weight:700}
+  /* mode switch + minimap: compact stack bottom-right */
+  .modes{position:fixed;right:12px;bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:12;display:flex;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;width:118px}
+  .modes button{flex:1;border:0;background:transparent;color:var(--dim);font-weight:700;font-size:10.5px;padding:6px 2px;border-radius:999px;min-height:28px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .modes button svg{width:13px;height:13px}
+  .modes button.active{background:#fff;color:#12203a}
+  .mini{display:flex;flex-direction:column;align-items:flex-end;position:fixed;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:11}
+  .mini canvas{width:118px;height:92px;border-radius:12px;border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(5,15,30,.4);display:block}
+  .credit{max-width:170px;text-align:right;font-size:8.5px;line-height:1.35;color:rgba(255,255,255,.75);text-shadow:0 1px 5px rgba(5,20,40,.8);margin-top:3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .credit a{color:#fff}
 
-  /* toast + info card */
-  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(9,18,34,.9);color:#fff;border:1.5px solid #ffc44d;padding:9px 14px;border-radius:12px;font-weight:800;font-size:13px;opacity:0;transition:.25s;pointer-events:none;width:min(520px,calc(100vw - 32px));text-align:center;z-index:30}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(8,17,30,.92);color:#fff;border:1px solid var(--acc);padding:9px 14px;border-radius:12px;font-weight:700;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;width:min(480px,calc(100vw - 32px));text-align:center;z-index:30}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  .card{position:fixed;right:12px;bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;width:min(330px,calc(100vw - 24px));background:rgba(10,20,36,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-top:3px solid #ffc44d;border-radius:14px;padding:13px 15px;color:#eef3ff;display:none}
+  .card{position:fixed;right:12px;bottom:calc(248px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;width:min(320px,calc(100vw - 24px));background:rgba(8,17,30,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;padding:13px 15px;color:var(--txt);display:none}
   .card.open{display:block}
-  .card h2{margin:0 30px 5px 0;font-size:16.5px}
+  .card h2{margin:0 30px 5px 0;font-size:16px}
   .card p{margin:0;color:#b9c9e8;line-height:1.55;font-size:13px}
-  .card .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px}
+  .card .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0}
+  .card .x svg{width:13px;height:13px}
   #flash{position:fixed;inset:0;background:#fff8e0;opacity:0;pointer-events:none;z-index:40}
 
   @media(max-width:700px){
     .logo small{display:none}
-    .logo .mark{width:29px;height:29px;font-size:15px}
-    .logo b{font-size:15px}
-    .info{min-width:118px;font-size:10.5px;padding:6px 9px}
-    .modes{top:auto;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:auto;right:12px;transform:none;flex-direction:column;border-radius:14px}
+    .logo b{font-size:13px}
+    .info{width:128px;font-size:10px;padding:7px 9px}
+    .lmbar{top:calc(104px + env(safe-area-inset-top,0px))}
+    .tod{top:calc(146px + env(safe-area-inset-top,0px));right:10px}
     .hint{display:none}
-    .panel{width:148px;padding:8px;left:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .dis{min-height:46px;font-size:10.5px}
+    .panel{left:8px;right:8px;width:auto;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:8px}
+    .panel.fold{width:auto;right:auto}
+    .dis{min-height:44px;font-size:9px}
     .dis svg{width:18px;height:18px}
-    .mini canvas{width:104px;height:82px}
-    .mini{right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .card{bottom:auto;top:calc(120px + env(safe-area-inset-top,0px));right:10px}
+    .modes{right:10px;width:108px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mini{right:10px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mini canvas{width:92px;height:72px}
+    .credit{display:none}
+    .card{bottom:auto;top:calc(146px + env(safe-area-inset-top,0px));right:10px}
     .lbl{font-size:10px}
     .lbl.area{font-size:11px}
-  }
-
-  /* === realism pass: compact SBYSIM-style chrome === */
-  .panel{width:158px;padding:8px 9px;border-radius:14px}
-  .panel h3{align-items:center;gap:6px}
-  #foldBtn{margin-left:auto;width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-weight:900;line-height:1;padding:0}
-  .panel.fold .pbody{display:none}
-  .dis{min-height:44px;padding:5px 2px 4px;font-size:10.5px}
-  .dis svg{width:18px;height:18px}
-  .dis.wide{min-height:34px}
-  .sizes{margin-top:6px}.prow{margin-top:6px}
-  .pbtn{min-height:32px}
-  .info{font-size:11px;padding:7px 10px;min-width:128px}
-  .mini canvas{width:106px;height:84px}
-  .credit{max-width:120px}
-  .modes button{padding:6px 11px}
-  @media(max-width:700px){
-    .panel{width:134px;padding:7px}
-    .mini canvas{width:84px;height:66px}
-    .info{transform:scale(.9);transform-origin:top right}
-    .modes{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  }
-
-  /* landmark shortcut bar + tappable labels (fly-to) */
-  .lmbar{position:fixed;top:calc(86px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:11;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:min(720px,97vw)}
-  .lmbar button{border:1px solid rgba(255,255,255,.22);background:rgba(10,20,36,.74);backdrop-filter:blur(8px);color:#dbe7ff;font-weight:800;font-size:11px;padding:6px 10px;border-radius:999px;min-height:28px;white-space:nowrap}
-  .lmbar button.active{background:#ffc44d;color:#23180a;border-color:#ffc44d}
-  .lmbar button:active{transform:scale(.95)}
-  .lbl[data-lm]{pointer-events:auto;cursor:pointer}
-  .tod{position:fixed;right:12px;top:calc(152px + env(safe-area-inset-top,0px));z-index:11;display:flex;gap:4px}
-  .tod button{border:1px solid rgba(255,255,255,.22);background:rgba(10,20,36,.74);backdrop-filter:blur(8px);color:#dbe7ff;font-weight:800;font-size:11px;padding:6px 10px;border-radius:999px;min-height:28px}
-  .tod button.active{background:#ffc44d;color:#23180a;border-color:#ffc44d}
-  @media(max-width:700px){
-    .tod{top:calc(146px + env(safe-area-inset-top,0px));right:10px}
-    .tod button{font-size:10px;padding:5px 8px;min-height:26px}
-  }
-  @media(max-width:700px){
-    .lmbar{top:calc(50px + env(safe-area-inset-top,0px));left:10px;transform:none;justify-content:flex-start;max-width:calc(100vw - 140px)}
-    .lmbar button{font-size:10px;padding:5px 8px;min-height:26px}
+    .toast{bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
 </style>
 </head>
@@ -145,8 +137,8 @@
 <div class="logo"><div class="mark">B</div><div><b>BWISIM</b><small>SIMULATOR BANYUWANGI 3D</small></div></div>
 
 <div class="info" aria-label="Info kota">
-  <div class="row"><span>🕐 Banyuwangi</span><b class="mono" id="clock">--:--</b></div>
-  <div class="row"><span>Cuaca</span><b>⛅ Cerah · 29°C</b></div>
+  <div class="row"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Banyuwangi</span><b class="mono" id="clock">--:--</b></div>
+  <div class="row"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 2.5v1.4M2.5 8h1.4M4 4l1 1M12 4l-1 1M10.5 20h7a3.5 3.5 0 0 0 .6-6.95A5 5 0 0 0 8.4 14 3.8 3.8 0 0 0 10.5 20Z"/></svg>Cuaca</span><b>Cerah · 29°C</b></div>
   <div class="row"><span>Kehancuran</span><b class="amber mono" id="stPct">0%</b></div>
   <div class="row"><span>Gedung rusak</span><b class="red mono" id="stDmg">0</b></div>
   <div class="row"><span>Gedung utuh</span><b class="mono" id="stOk">0</b></div>
@@ -155,57 +147,57 @@
 </div>
 
 <div class="modes" role="tablist" aria-label="Mode">
-  <button id="mBlast" class="active" type="button">💥 Bencana</button>
-  <button id="mExplore" type="button">📍 Jelajah</button>
+  <button id="mBlast" class="active" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>Bencana</button>
+  <button id="mExplore" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>Jelajah</button>
 </div>
 <div class="hint" id="hint">Seret untuk memutar · cubit untuk zoom · <b>ketuk kota</b> untuk meluncurkan bencana</div>
 
 <nav class="lmbar" id="lmbar" aria-label="Terbang ke landmark">
-  <button type="button" data-lm="kota" class="active">Kota</button>
-  <button type="button" data-lm="masjid">Masjid Agung</button>
-  <button type="button" data-lm="blambangan">Taman Blambangan</button>
-  <button type="button" data-lm="boom">Boom Marina</button>
-  <button type="button" data-lm="stasiun">Stasiun</button>
-  <button type="button" data-lm="ketapang">Ketapang</button>
-  <button type="button" data-lm="ijen">Kawah Ijen</button>
-  <button type="button" data-lm="darat">Darat · Masjid</button>
+  <button type="button" data-lm="kota" class="active"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l5-4v17M10 21V11l6-2v12M16 21V6l3 2v13"/></svg>Kota</button>
+  <button type="button" data-lm="masjid"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Masjid Agung</button>
+  <button type="button" data-lm="blambangan"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Taman Blambangan</button>
+  <button type="button" data-lm="boom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Boom Marina</button>
+  <button type="button" data-lm="stasiun"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Stasiun</button>
+  <button type="button" data-lm="ketapang"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Ketapang</button>
+  <button type="button" data-lm="ijen"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Kawah Ijen</button>
+  <button type="button" data-lm="darat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Darat · Masjid</button>
 </nav>
 
 <div class="tod" id="tod" role="group" aria-label="Waktu hari">
-  <button type="button" data-tod="siang" class="active">Siang</button>
-  <button type="button" data-tod="sore">Sore</button>
-  <button type="button" data-tod="malam">Malam</button>
+  <button type="button" data-tod="siang" class="active" aria-label="Siang" title="Siang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button type="button" data-tod="sore" aria-label="Sore" title="Sore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 6v3M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-3 4 3" opacity="0"/><path d="M12 9V3M5.6 11.6l-1-1.7M18.4 11.6l1-1.7M2 18h20M4 22h16"/></svg></button>
+  <button type="button" data-tod="malam" aria-label="Malam" title="Malam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a7 7 0 0 0 9.2 9.2Z"/></svg></button>
 </div>
 
 <section class="panel" aria-label="Panel bencana">
-  <h3>PANEL BENCANA <output id="selName">Meteor</output><button id="foldBtn" type="button" aria-label="Lipat panel">–</button></h3><div class="pbody">
+  <h3>PANEL BENCANA <output id="selName">Meteor</output><button id="foldBtn" type="button" aria-label="Lipat panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button></h3><div class="pbody">
   <div class="dgrid" id="dgrid">
-    <button type="button" class="dis active" data-t="meteor" style="--c:#ff8a2a"><svg viewBox="0 0 24 24" fill="none"><circle cx="15" cy="15" r="5" fill="#ff8a2a"/><path d="M4 4l6 6M7 3l5 5M3 8l6 4" stroke="#ffb020" stroke-width="2.4" stroke-linecap="round"/></svg>Meteor</button>
-    <button type="button" class="dis" data-t="nuklir" style="--c:#ff4d3d"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21v-7" stroke="#ff4d3d" stroke-width="2.4"/><path d="M6 10a6 5 0 1 1 12 0c1.8.6 2 2.4.6 3.2-1 .6-2.2-.2-3.2-.8a9 9 0 0 0-4.8 0c-1 .6-2.2 1.4-3.2.8C4 12.4 4.2 10.6 6 10Z" fill="#ff4d3d"/></svg>Nuklir</button>
-    <button type="button" class="dis" data-t="gempa" style="--c:#b18cff"><svg viewBox="0 0 24 24" fill="none"><path d="M2 14l4-1 3-6 3 9 3-7 2 5h5" stroke="#b18cff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Gempa</button>
-    <button type="button" class="dis" data-t="tsunami" style="--c:#41a6ff"><svg viewBox="0 0 24 24" fill="none"><path d="M2 17c3-5 7-8 11-8 3 0 5 2 5 4 0 1.6-1.2 2.6-2.6 2.4C16.8 14 15 11 12 11c-3.4 0-6.6 2.6-8.4 6H2Z" fill="#41a6ff"/><path d="M2 21h20" stroke="#41a6ff" stroke-width="2.4" stroke-linecap="round"/></svg>Tsunami</button>
-    <button type="button" class="dis wide" data-t="kebakaran" style="--c:#ff9f1a"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c1 4-4 6-4 11a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5-.3 1.2-1 2-2 2.4C13.6 7 13.4 4 12 2Z" fill="#ff7a1a"/><path d="M12 20.5a2.4 2.4 0 0 1-2.4-2.4c0-1.4 1-2.2 2.4-3.6 1.4 1.4 2.4 2.2 2.4 3.6a2.4 2.4 0 0 1-2.4 2.4Z" fill="#ffb020"/></svg>Kebakaran</button>
+    <button type="button" class="dis active" data-t="meteor"><svg viewBox="0 0 24 24"><circle cx="15.5" cy="15.5" r="4.5"/><path d="M3 3l6.5 6.5M6.5 2.5 12 8M2.5 7 8 12"/></svg>Meteor</button>
+    <button type="button" class="dis" data-t="nuklir"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4V4.5M13.4 12.9l5.1 2.9M10.6 12.9l-5.1 2.9"/><path d="M8.6 5.9a8 8 0 0 1 6.8 0M18.9 15.4a8 8 0 0 1-3.4 4.4M5.1 15.4a8 8 0 0 0 3.4 4.4"/></svg>Nuklir</button>
+    <button type="button" class="dis" data-t="gempa"><svg viewBox="0 0 24 24"><path d="M2 13h4l2.5-6 3.5 10 3-8 2 4H22"/></svg>Gempa</button>
+    <button type="button" class="dis" data-t="tsunami"><svg viewBox="0 0 24 24"><path d="M2 16c2.5-4.5 6-7 10-7 2.8 0 4.8 1.7 4.8 3.8 0 1.5-1.1 2.5-2.5 2.4-1.5-.1-2.4-1.3-2.3-2.7"/><path d="M2 20.5h20M5 20.5c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0" opacity=".65"/></svg>Tsunami</button>
+    <button type="button" class="dis wide" data-t="kebakaran"><svg viewBox="0 0 24 24"><path d="M12 3c.8 3.4-3.8 5.2-3.8 9.3a3.8 3.8 0 0 0 7.6 0c0-1.7-.8-2.9-1.7-4.2-.3 1-1 1.7-1.9 2C12.7 7.2 12.6 5 12 3Z"/><path d="M12 21a2 2 0 0 1-2-2c0-1.1.8-1.8 2-2.9 1.2 1.1 2 1.8 2 2.9a2 2 0 0 1-2 2Z"/></svg>Api</button>
   </div>
+  <div class="ctlrow">
   <div class="sizes" id="sizes" aria-label="Ukuran bencana">
     <button type="button" data-p="3">Kecil</button>
     <button type="button" data-p="6" class="active">Sedang</button>
     <button type="button" data-p="10">Besar</button>
   </div>
-  <div class="prow">
-    <button class="pbtn" id="randBtn" type="button">🎲 Acak</button>
-    <button class="pbtn primary" id="resetBtn" type="button">↺ Pulihkan</button>
+    <button class="pbtn" id="randBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor" stroke="none"/></svg>Acak</button>
+    <button class="pbtn primary" id="resetBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>Pulihkan</button>
   </div>
   </div>
 </section>
 
 <div class="mini">
   <canvas id="minimap" width="264" height="208"></canvas>
-  <div class="credit">Peta & gedung: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Citra satelit: Esri World Imagery</div>
+  <div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Esri World Imagery</div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 <aside class="card" id="card">
-  <button class="x" id="cardX" type="button" aria-label="Tutup">✕</button>
+  <button class="x" id="cardX" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h2 id="cardT"></h2><p id="cardB"></p>
 </aside>
 <div class="err" id="err"></div>
@@ -243,7 +235,7 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.0;
+renderer.toneMappingExposure=1.08;
 container.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
@@ -255,17 +247,17 @@ function makeSky(stops){
   var tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;scene.background=tx;
 }
 makeSky([[0,'#5ea9e6'],[0.42,'#9ecdf3'],[0.74,'#d9eefb'],[1,'#f7ecd4']]);
-scene.fog=new THREE.Fog(0xd8eaf6,720,2000);
-var camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,0.5,4000);
+scene.fog=new THREE.Fog(0xcfe2f2,470,1650);
+var camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.5,4000);
 
-var sun=new THREE.DirectionalLight(0xfff2d8,2.3);
+var sun=new THREE.DirectionalLight(0xfff2d8,2.65);
 sun.position.set(-260,340,140);
 sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
 sun.shadow.camera.left=-330;sun.shadow.camera.right=330;sun.shadow.camera.top=330;sun.shadow.camera.bottom=-330;
-sun.shadow.camera.far=1100;sun.shadow.bias=-0.0006;
+sun.shadow.camera.far=1100;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.03;
 scene.add(sun);
-var hemi=new THREE.HemisphereLight(0xcfe6ff,0x8a9a6a,0.72); scene.add(hemi);
+var hemi=new THREE.HemisphereLight(0xcfe6ff,0x8a9a6a,0.6); scene.add(hemi);
 var fill=new THREE.DirectionalLight(0xdceeff,0.5); fill.position.set(240,180,-200); scene.add(fill);
 var blastLight=new THREE.PointLight(0xffa030,0,260,1.6); blastLight.position.set(0,30,0); scene.add(blastLight);
 
@@ -468,8 +460,8 @@ function ribbon(pts,halfW,y,color,opacity){
 })();
 
 /* ---------- buildings (real OSM footprints, textured facades, damageable) ---------- */
-var WALLS=[0xf2ead8,0xe9ddc2,0xdfe5e8,0xf3dfba,0xe7e1d1,0xd9d0bf,0xeed9b4,0xcfd8dc,0xf5e9d2,0xe3d5c3];
-var ROOFS=[0xa44a32,0x8f3b2a,0x9c5a3c,0xb0563a,0x7a4636,0x5d6066,0x8a4433,0x4f585e,0xa8502f,0x6e4a3a];
+var WALLS=[0xffffff,0xf5efe0,0xf3e5c3,0xf9e7b2,0xe8f0d8,0xd7e8f5,0xf6d9d7,0xe3e6ea,0xd9efe6,0xe6dcc8,0xdde8d0,0xcfe0ee,0xf2cfc0,0xeef0f2,0xf7ead1,0xdfe9f7,0xf3e0ee,0xe2e8d8];
+var ROOFS=[0xa44a32,0xb85c38,0x7a4a32,0x5d3a28,0x6b7280,0x3f454c,0x2e3236,0x9aa0a3,0x3e6ea5,0x51748f,0x4e7d5a,0x3f7d74,0xc2703d,0x7d3226,0xb9bec2,0x96684a,0x8f3b2a,0x44586a];
 var records=[], bPos=null, bCol=null, bGeo=null, bMesh=null;
 var facadeTex=(function(){
   var cv=document.createElement('canvas'); cv.width=cv.height=1024; var g=cv.getContext('2d'); g.scale(2,2);
@@ -493,7 +485,7 @@ var facadeTex=(function(){
 function pushPrism(arrP,arrC,arrU,poly,h,ci){
   var v2=poly.map(function(p){return new THREE.Vector2(p[0],p[1]);});
   var tris=THREE.ShapeUtils.triangulateShape(v2,[]);
-  var wc=new THREE.Color(WALLS[ci%WALLS.length]), rc=new THREE.Color(ROOFS[ci%ROOFS.length]);
+  var wc=new THREE.Color(WALLS[ci%WALLS.length]), rc=new THREE.Color(ROOFS[(ci*7+3)%ROOFS.length]);
   var start=arrP.length/3;
   tris.forEach(function(t){t.forEach(function(idx){arrP.push(poly[idx][0],h,poly[idx][1]);arrC.push(rc.r,rc.g,rc.b);arrU.push(0.80+((poly[idx][0]*0.045)%0.17),0.06+((poly[idx][1]*0.045)%0.88));});});
   var cum=0;
@@ -502,7 +494,7 @@ function pushPrism(arrP,arrC,arrU,poly,h,ci){
     var el=Math.hypot(b[0]-a[0],b[1]-a[1]);
     var u0=(cum/3.2)%0.74, u1=((cum+el)/3.2)%0.74; if(u1<u0)u1=u0+0.05;
     var sh=0.88+((i*53)%10)*0.022;
-    var q=[[a[0],0,a[1],u0,0.03,0.58],[b[0],0,b[1],u1,0.03,0.58],[b[0],h,b[1],u1,0.97,1],[a[0],0,a[1],u0,0.03,0.58],[b[0],h,b[1],u1,0.97,1],[a[0],h,a[1],u0,0.97,1]];
+    var q=[[a[0],0,a[1],u0,0.03,0.38],[b[0],0,b[1],u1,0.03,0.38],[b[0],h,b[1],u1,0.97,1],[a[0],0,a[1],u0,0.03,0.38],[b[0],h,b[1],u1,0.97,1],[a[0],h,a[1],u0,0.97,1]];
     q.forEach(function(v){arrP.push(v[0],v[1],v[2]);arrC.push(wc.r*sh*v[5],wc.g*sh*v[5],wc.b*sh*v[5]);arrU.push(v[3],v[4]);});
     cum+=el;
   }
@@ -513,7 +505,7 @@ function pushPrism(arrP,arrC,arrU,poly,h,ci){
   function addBuilding(poly,hh,ci){
     if(poly.length<3)return;
     var cx=0,cz=0;poly.forEach(function(p){cx+=p[0];cz+=p[1];});cx/=poly.length;cz/=poly.length;
-    ci=Math.abs(Math.floor(cx*12.9+cz*7.7)+ci*3)%10;
+    ci=Math.abs(Math.floor(cx*12.9+cz*7.7)+ci*3)%126;
     var r=pushPrism(arrP,arrC,arrU,poly,hh,ci);
     records.push({s:r.s,c:r.c,cx:cx,cz:cz,h:hh,dmg:0,fire:0});
     var rad=0,ang=0,bl=0,emx=0,emz=0;
@@ -533,11 +525,11 @@ function pushPrism(arrP,arrC,arrU,poly,h,ci){
   }
   CITY.b.forEach(function(b){
     var poly=[];for(var i=0;i<b[0].length;i+=2)poly.push([b[0][i]/2,b[0][i+1]/2]);
-    addBuilding(poly,b[1]*1.7,b[2]);
+    addBuilding(poly,b[1]*2.15,b[2]);
   });
   CITY.fb.forEach(function(f){
     var x=f[0],z=f[1],w=f[2]/2,d=f[3]/2;
-    addBuilding([[x-w,z-d],[x+w,z-d],[x+w,z+d],[x-w,z+d]],f[4]*1.4,f[5]);
+    addBuilding([[x-w,z-d],[x+w,z-d],[x+w,z+d],[x-w,z+d]],f[4]*1.85,f[5]);
   });
   bGeo=new THREE.BufferGeometry();
   bPos=new THREE.Float32BufferAttribute(arrP,3); bCol=new THREE.Float32BufferAttribute(arrC,3);
@@ -556,7 +548,7 @@ function pushPrism(arrP,arrC,arrU,poly,h,ci){
       var rh=Math.max(0.34,Math.min(0.95,rf.h*0.30));
       e4.set(0,rf.ry,0); q4.setFromEuler(e4);
       m4.compose(p4.set(rf.x,rf.h-0.02,rf.z),q4,s4.set(rf.r*1.03,rh,rf.r*1.03));
-      rm.setMatrixAt(i,m4); rm.setColorAt(i,cc.setHex(ROOFS[rf.ci%ROOFS.length]));
+      rm.setMatrixAt(i,m4); rm.setColorAt(i,cc.setHex(ROOFS[(rf.ci*7+3)%ROOFS.length]));
     });
     rm.castShadow=true; rm.receiveShadow=true; scene.add(rm); window.__roofMesh=rm;
     if(hipList.length){
@@ -566,7 +558,7 @@ function pushPrism(arrP,arrC,arrU,poly,h,ci){
         var rh2=Math.max(0.26,Math.min(0.7,rf.h*0.36));
         e4.set(0,rf.ry,0); q4.setFromEuler(e4);
         m4.compose(p4.set(rf.x,rf.h+rh2/2-0.02,rf.z),q4,s4.set(rf.r*1.03,rh2,rf.r*1.03));
-        hm.setMatrixAt(i,m4); hm.setColorAt(i,cc.setHex(ROOFS[rf.ci%ROOFS.length]));
+        hm.setMatrixAt(i,m4); hm.setColorAt(i,cc.setHex(ROOFS[(rf.ci*7+3)%ROOFS.length]));
       });
       hm.castShadow=true; hm.receiveShadow=true; scene.add(hm);
     }
@@ -661,16 +653,16 @@ var basePos=window.__basePos, baseCol=window.__baseCol;
     {g:canopyGeo(0.3,11.2),m:M4(0.02,1.34,-0.05,0,0,0,1,0.8,1),c:0x67a24b}
   ];
   var treeGeo=mergeParts(treeParts);
-  var N=430;
+  var N=600;
   var treesM=new THREE.InstancedMesh(treeGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.96,metalness:0,flatShading:false}),N);
   var m=new THREE.Matrix4(), q=new THREE.Quaternion(), e=new THREE.Euler(), sc=new THREE.Vector3(), pv=new THREE.Vector3();
   var placed=0,tries=0;
-  while(placed<N&&tries<9000){
+  while(placed<N&&tries<11000){
     tries++;
     var x=rand(-285,215), z=rand(-330,320);
     if(x>coastXAt(z)-2) continue;
     var bad=false;
-    for(var i=0;i<records.length;i+=3){var r=records[i];if(Math.abs(r.cx-x)<1.15&&Math.abs(r.cz-z)<1.15){bad=true;break;}}
+    for(var i=0;i<records.length;i+=4){var r=records[i];if(Math.abs(r.cx-x)<1.15&&Math.abs(r.cz-z)<1.15){bad=true;break;}}
     if(bad)continue;
     var s=rand(0.75,1.7);
     e.set(0,rand(0,6.28),(rand(-1,1))*0.04); q.setFromEuler(e);
@@ -686,7 +678,7 @@ var basePos=window.__basePos, baseCol=window.__baseCol;
   }
   palmParts.push({g:new THREE.IcosahedronGeometry(0.16,0),m:M4(0.2,1.94,0),c:0x6fae57});
   var palmGeo=mergeParts(palmParts);
-  var PN=120;
+  var PN=150;
   var palmsM=new THREE.InstancedMesh(palmGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.96,metalness:0,flatShading:false}),PN);
   var pp=0,pt=0;
   while(pp<PN&&pt<3000){pt++;
@@ -1199,7 +1191,7 @@ function launch(type,x,z){
     var m=new THREE.Mesh(new THREE.SphereGeometry(0.85,12,10),new THREE.MeshBasicMaterial({color:0xffc040}));
     m.position.set(x-55,62,z-38); scene.add(m);
     effects.push({kind:'meteor',mesh:m,t:0,dur:0.75,x0:x-55,y0:62,z0:z-38,x1:x,z1:z});
-    toast('☄️ Meteor meluncur ke '+place+'…');
+    toast('Meteor meluncur ke '+place);
     return;
   }
   if(type==='nuklir'){
@@ -1214,7 +1206,7 @@ function launch(type,x,z){
     shakeAmp=1.2+power*0.3; shakeT=1.7;
     var hit2=damageAt(x,z,10+power*3.4,1);
     for(var i=0;i<50;i++)spawn(smoke,x+rand(-14,14),rand(0.5,3),z+rand(-14,14),rand(-1,1),rand(1.5,4),rand(-1,1),rand(0.8,1.8),0.55,0.5,0.45);
-    toast('🌐 Gempa mengguncang '+place+'!');
+    toast('Gempa mengguncang '+place+'!');
     after(type,place,hit2,true); return;
   }
   if(type==='tsunami'){
@@ -1228,7 +1220,7 @@ function launch(type,x,z){
     var cx=coastXAt(z);
     wave.position.set(cx+95,0,0); scene.add(wave);
     effects.push({kind:'wave',mesh:wave,t:0,dur:9,h:h});
-    toast('🌊 Tsunami datang dari Selat Bali!');
+    toast('Tsunami datang dari Selat Bali!');
     return;
   }
   if(type==='kebakaran'){
@@ -1243,13 +1235,13 @@ function explosionSmall(x,z){
 }
 function after(type,place,hit,silent){
   refreshStats();
-  if(!silent)toast({meteor:'☄️ Meteor menghantam '+place+'!',nuklir:'☢️ Nuklir meledak '+place+' — awan jamur membumbung!',kebakaran:'🔥 Kebakaran menyebar '+place+'!'}[type]||'');
+  if(!silent)toast({meteor:'Meteor menghantam '+place+'!',nuklir:'Nuklir meledak '+place+' — awan jamur membumbung!',kebakaran:'Kebakaran menyebar '+place+'!'}[type]||'');
 }
 var toastEl=document.getElementById('toast');
 function toast(t){ if(!t)return; toastEl.textContent=t; toastEl.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){toastEl.classList.remove('show');},2800); }
 
 /* ---------- camera controls ---------- */
-var cam={az:-0.14,pol:0.95,dist:(innerWidth>innerHeight?185:126),tx:(innerWidth>innerHeight?-16:2),tz:44};
+var cam={az:-0.14,pol:1.1,dist:(innerWidth>innerHeight?178:112),tx:(innerWidth>innerHeight?-16:0),tz:40};
 var HOME={tx:cam.tx,tz:cam.tz,dist:cam.dist,pol:cam.pol,az:cam.az};
 var interacted=false;
 var fly=null;
@@ -1365,7 +1357,7 @@ function setMode(m){
 }
 document.getElementById('mBlast').addEventListener('click',function(){setMode('blast');});
 document.getElementById('mExplore').addEventListener('click',function(){setMode('explore');toast('Mode Jelajah: ketuk dekat label landmark');});
-document.getElementById('resetBtn').addEventListener('click',function(){resetCity();toast('🏗️ Kota Banyuwangi dibangun ulang dari data OSM — semua gedung utuh lagi');});
+document.getElementById('resetBtn').addEventListener('click',function(){resetCity();toast('Kota Banyuwangi dibangun ulang — semua gedung utuh lagi');});
 document.getElementById('randBtn').addEventListener('click',function(){
   var types=['meteor','nuklir','gempa','tsunami','kebakaran'];
   var t=types[Math.floor(Math.random()*types.length)];
@@ -1381,9 +1373,9 @@ document.getElementById('lmbar').addEventListener('click',function(e){var b=e.ta
 function setPhase(p){
   document.querySelectorAll('#tod button').forEach(function(x){x.classList.toggle('active',x.dataset.tod===p);});
   if(p==='siang'){
-    sun.color.setHex(0xfff2d8); sun.intensity=2.3; sun.position.set(-260,340,140);
+    sun.color.setHex(0xfff2d8); sun.intensity=2.65; sun.position.set(-260,340,140);
     hemi.color.setHex(0xcfe6ff); hemi.groundColor.setHex(0x8a9a6a); hemi.intensity=0.72;
-    fill.intensity=0.5; scene.fog.color.setHex(0xd8eaf6); renderer.toneMappingExposure=1.0;
+    fill.intensity=0.5; scene.fog.color.setHex(0xcfe2f2); renderer.toneMappingExposure=1.08;
     makeSky([[0,'#5ea9e6'],[0.42,'#9ecdf3'],[0.74,'#d9eefb'],[1,'#f7ecd4']]);
   }else if(p==='sore'){
     sun.color.setHex(0xffa050); sun.intensity=1.8; sun.position.set(-430,110,120);
@@ -1398,7 +1390,7 @@ function setPhase(p){
   }
 }
 document.getElementById('tod').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setPhase(b.dataset.tod);});
-if(foldBtn)foldBtn.addEventListener('click',function(){panelEl.classList.toggle('fold');foldBtn.textContent=panelEl.classList.contains('fold')?'+':'–';});
+if(foldBtn)foldBtn.addEventListener('click',function(){panelEl.classList.toggle('fold');});
 function tickClock(){
   try{document.getElementById('clock').textContent=new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'}).replace('.',':')+' WIB';}catch(e){}
 }
@@ -1437,7 +1429,7 @@ function frame(now){
       else if(e.kind==='wave'){e.mesh.position.x-=dt*16;var wx=e.mesh.position.x;
         if(Math.random()<0.8)spawn(smoke,wx+2,rand(0.5,e.h+1),rand(-300,300),rand(-2,0),rand(1,3),rand(-1,1),0.6,0.9,0.95,1);
         records.forEach(function(r){if(Math.abs(r.cx-wx)<3.4&&r.dmg<2&&Math.random()<dt*3){r.dmg=Math.min(3,r.dmg+1);applyVisual(r);refreshStats();}});
-        if(wx<-190||e.t>e.dur){scene.remove(e.mesh);effects.splice(i,1);toast('🌊 Air surut — pesisir timur paling terdampak');}}
+        if(wx<-190||e.t>e.dur){scene.remove(e.mesh);effects.splice(i,1);toast('Air surut — pesisir timur paling terdampak');}}
     }
     // fires: flames, smoke, spread
     fireTimer-=dt;
