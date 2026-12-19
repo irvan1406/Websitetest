@@ -544,7 +544,7 @@ function pushPrism(arrP,arrC,arrU,poly,h,ci){
   return {s:start,c:arrP.length/3-start};
 }
 (function buildBuildings(){
-  var arrP=[],arrC=[],arrU=[], roofList=[], propList=[], fenceList=[], winList=[], doorList=[];
+  var arrP=[],arrC=[],arrU=[], roofList=[], propList=[], fenceList=[], bandList=[], winList=[], doorList=[];
   function addBuilding(poly,hh,ci){
     if(poly.length<3)return;
     var cx=0,cz=0;poly.forEach(function(p){cx+=p[0];cz+=p[1];});cx/=poly.length;cz/=poly.length;
